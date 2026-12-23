@@ -1,0 +1,41 @@
+import type { BrandLogo } from "@/types/content";
+
+export const industrialBrands: BrandLogo[] = [
+  { id: "berger-paints", name: "Berger Paints", logo: "/assets/brands/berger-paints.png" },
+  { id: "dewalt", name: "DeWalt", logo: "/assets/brands/dewalt.png" },
+  { id: "electrolux", name: "Electrolux", logo: "/assets/brands/electrolux.png" },
+  { id: "eurotherm", name: "Eurotherm", logo: "/assets/brands/eurotherm.jpeg" },
+  { id: "fluke", name: "Fluke", logo: "/assets/brands/fluke.png" },
+  { id: "grohe", name: "Grohe", logo: "/assets/brands/grohe.png" },
+  { id: "jotun", name: "Jotun", logo: "/assets/brands/jotun.png" },
+  { id: "milano", name: "Milano", logo: "/assets/brands/milano.jpeg" },
+  { id: "national-paints", name: "National Paints", logo: "/assets/brands/national-paints.png" },
+  { id: "pegler", name: "Pegler", logo: "/assets/brands/pegler.png" },
+  { id: "rak-ceramics", name: "RAK Ceramics", logo: "/assets/brands/rak-ceramics.png" },
+  { id: "raktherm", name: "RAKtherm", logo: "/assets/brands/raktherm.png" },
+  { id: "schneider-electric", name: "Schneider Electric", logo: "/assets/brands/schneider-electric.png" },
+  { id: "techno", name: "Techno", logo: "/assets/brands/techno.jpeg" },
+  { id: "tolsen", name: "Tolsen", logo: "/assets/brands/tolsen.jpeg" },
+  { id: "uni-t", name: "UNI-T", logo: "/assets/brands/uni-t.jpeg" },
+  { id: "yale", name: "Yale", logo: "/assets/brands/yale.png" },
+  { id: "yorkshire", name: "Yorkshire", logo: "/assets/brands/yorkshire.png" },
+];
+
+export const itBrands: BrandLogo[] = [
+  { id: "apc", name: "APC", logo: "/assets/it-brands/apc.png" },
+  { id: "aruba", name: "Aruba", logo: "/assets/it-brands/aruba.png" },
+  { id: "dahua", name: "Dahua", logo: "/assets/it-brands/dahua.png" },
+  { id: "d-link", name: "D-Link", logo: "/assets/it-brands/d-link.png" },
+  { id: "fluke-networks", name: "Fluke Networks", logo: "/assets/it-brands/fluke-networks.png" },
+  { id: "grandstream", name: "Grandstream", logo: "/assets/it-brands/grandstream.png" },
+  { id: "hikvision", name: "Hikvision", logo: "/assets/it-brands/hikvision.png" },
+  { id: "logitech", name: "Logitech", logo: "/assets/it-brands/logitech.png" },
+  { id: "ruijie-reyee", name: "Ruijie Reyee", logo: "/assets/it-brands/ruijie-reyee.png" },
+  { id: "seagate", name: "Seagate", logo: "/assets/it-brands/seagate.png" },
+  { id: "tp-link", name: "TP-Link", logo: "/assets/it-brands/tp-link.png" },
+  { id: "ubiquiti", name: "Ubiquiti", logo: "/assets/it-brands/ubiquiti.png" },
+  { id: "ultima", name: "Ultima", logo: "/assets/it-brands/ultima.png" },
+  { id: "western-digital", name: "Western Digital", logo: "/assets/it-brands/western-digital.png" },
+  { id: "yealink", name: "Yealink", logo: "/assets/it-brands/yealink.png" },
+  { id: "zkteco", name: "ZKTeco", logo: "/assets/it-brands/zkteco.png" },
+];

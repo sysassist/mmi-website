@@ -1,0 +1,98 @@
+{
+  "common": {
+    "languageSwitcher": "English",
+    "switchLanguageLabel": "التبديل إلى اللغة الإنجليزية",
+    "getAQuote": "اطلب عرض سعر",
+    "viewAllProducts": "عرض جميع المنتجات",
+    "viewAllServices": "عرض جميع الخدمات",
+    "learnMore": "اعرف المزيد",
+    "exploreService": "استكشف الخدمة",
+    "viewCategory": "عرض الفئة",
+    "whatsappEnquiry": "استفسار عبر واتساب",
+    "whatsappGreeting": "مرحباً MMI، أود الاستفسار عن منتجاتكم وخدماتكم.",
+    "callNow": "اتصل الآن",
+    "downloadCatalogue": "تحميل الكتالوج",
+    "breadcrumbHome": "الرئيسية",
+    "openMenu": "فتح قائمة التنقل",
+    "closeMenu": "إغلاق قائمة التنقل",
+    "previousSlide": "المنتجات السابقة",
+    "nextSlide": "المنتجات التالية",
+    "skipToContent": "تخطي إلى المحتوى الرئيسي"
+  },
+  "nav": {
+    "home": "الرئيسية",
+    "about": "من نحن",
+    "products": "المنتجات",
+    "services": "الخدمات",
+    "contact": "تواصل معنا"
+  },
+  "footer": {
+    "quickLinks": "روابط سريعة",
+    "contactUs": "تواصل معنا",
+    "addressLabel": "العنوان",
+    "phoneLabel": "الهاتف / واتساب",
+    "rights": "جميع الحقوق محفوظة.",
+    "poweredBy": "بدعم من"
+  },
+  "about": {
+    "sinceLabel": "تأسست عام 1993",
+    "sectorsTitle": "القطاعات التي نخدمها",
+    "sectorsEyebrow": "نطاق القطاعات"
+  },
+  "products": {
+    "eyebrow": "محفظة المنتجات",
+    "title": "فئات المنتجات",
+    "subtitle": "عشر فئات توريد رئيسية تخدم قطاعات البناء والصناعة وحقول النفط وتقنية المعلومات في عُمان.",
+    "itemsTitle": "الأصناف الرئيسية",
+    "enquireCategory": "استفسر عن {category} عبر واتساب",
+    "whatsappCategoryMessage": "مرحباً MMI، أود الاستفسار عن {category}.",
+    "otherCategories": "فئات منتجات أخرى"
+  },
+  "services": {
+    "eyebrow": "خدماتنا",
+    "title": "الخدمات الصناعية والتقنية",
+    "subtitle": "خدمات اللوجستيات المنسقة، وحلول تقنية المعلومات، وأنظمة SMATV/IPTV، وتدقيق وجرد المخزون.",
+    "scopeEyebrow": "نطاق الخدمة",
+    "enquireService": "استفسر عن {service} عبر واتساب",
+    "whatsappServiceMessage": "مرحباً MMI، أود الاستفسار عن {service}.",
+    "otherServices": "خدمات أخرى"
+  },
+  "contact": {
+    "eyebrow": "تواصل معنا",
+    "title": "تواصل مع MMI",
+    "subtitle": "تواصل مع فريقنا في روي، مسقط للحصول على عروض الأسعار وتوفر المنتجات أو الاستفسارات الفنية.",
+    "formTitle": "أرسل استفساراً عبر واتساب",
+    "formSubtitle": "أدخل بياناتك أدناه وسنفتح رسالة واتساب جاهزة وموجهة إلى فريقنا.",
+    "nameLabel": "الاسم الكامل",
+    "namePlaceholder": "الاسم",
+    "companyLabel": "اسم الشركة",
+    "companyPlaceholder": "اسم الشركة (اختياري)",
+    "phoneLabel": "رقم الهاتف",
+    "phonePlaceholder": "+968 ...",
+    "requirementLabel": "الطلب أو الاستفسار",
+    "requirementPlaceholder": "اذكر المنتجات أو الكميات أو الخدمات المطلوبة",
+    "submitButton": "إرسال عبر واتساب",
+    "errors": {
+      "nameRequired": "يرجى إدخال الاسم.",
+      "nameInvalid": "لا يمكن أن يحتوي الاسم على أرقام أو رموز.",
+      "phoneRequired": "يرجى إدخال رقم الهاتف.",
+      "phoneInvalid": "يرجى إدخال رقم هاتف صحيح (أرقام فقط، من 8 إلى 15 رقماً).",
+      "requirementRequired": "يرجى كتابة تفاصيل الطلب.",
+      "requirementTooShort": "يرجى كتابة 10 أحرف على الأقل لوصف طلبك."
+    },
+    "whatsappFormMessage": "مرحباً MMI، اسمي {name} (الشركة: {company}، الهاتف: {phone}). الطلب: {requirement}",
+    "whatsappNoCompany": "غير محدد",
+    "infoTitle": "المكتب والتواصل المباشر",
+    "addressTitle": "العنوان",
+    "phoneTitle": "الهاتف / واتساب",
+    "mapTitle": "موقع MMI — روي، مسقط",
+    "loadMap": "عرض الخريطة",
+    "openInGoogleMaps": "فتح في خرائط جوجل"
+  },
+  "notFound": {
+    "eyebrow": "404",
+    "title": "الصفحة غير موجودة",
+    "description": "قد تكون الصفحة التي تبحث عنها قد نُقلت أو غير موجودة.",
+    "backHome": "العودة إلى الرئيسية"
+  }
+}
