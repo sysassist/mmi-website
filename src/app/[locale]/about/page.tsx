@@ -1,5 +1,23 @@
 import type { Metadata } from "next";
-import { Award, Download } from "lucide-react";
+import {
+  Award,
+  Briefcase,
+  Building2,
+  Cog,
+  Cpu,
+  Download,
+  Droplets,
+  Factory,
+  Fuel,
+  GraduationCap,
+  HardHat,
+  HeartPulse,
+  Landmark,
+  UtensilsCrossed,
+  Wind,
+  Wrench,
+  Zap,
+} from "lucide-react";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -12,7 +30,25 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { routing } from "@/i18n/routing";
 import { getAboutContent, getHomeContent, getSiteConfig } from "@/lib/content";
 import { buildLocalizedMetadata } from "@/lib/seo";
-import type { Locale } from "@/types/content";
+import type { Locale, SectorIconName } from "@/types/content";
+
+const sectorIconMap: Record<SectorIconName, typeof Building2> = {
+  "building-2": Building2,
+  wrench: Wrench,
+  zap: Zap,
+  droplets: Droplets,
+  fuel: Fuel,
+  wind: Wind,
+  cog: Cog,
+  "hard-hat": HardHat,
+  "utensils-crossed": UtensilsCrossed,
+  cpu: Cpu,
+  factory: Factory,
+  briefcase: Briefcase,
+  "graduation-cap": GraduationCap,
+  "heart-pulse": HeartPulse,
+  landmark: Landmark,
+};
 
 export async function generateMetadata({
   params,
@@ -67,7 +103,7 @@ export default async function AboutPage({
         ]}
       />
 
-      <Section surface="white">
+      <Section surface="white" className="pt-10 lg:pt-14">
         <Container>
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
             <div className="space-y-5 text-start lg:col-span-8">
@@ -147,16 +183,32 @@ export default async function AboutPage({
             title={tAbout("sectorsTitle")}
           />
 
-          <ul className="mt-8 flex flex-wrap gap-3">
-            {about.sectors.map((sector) => (
-              <li
-                key={sector}
-                className="rounded-[8px] border border-navy/15 bg-ivory px-4 py-2.5 text-sm font-medium text-navy"
-              >
-                {sector}
-              </li>
+          <div className="mt-8 space-y-8 text-start">
+            {about.sectorGroups.map((group) => (
+              <div key={group.title}>
+                <h3 className="text-sm font-semibold uppercase tracking-[0.12em] rtl:text-base rtl:tracking-normal text-gold-dark">
+                  {group.title}
+                </h3>
+                <ul className="mt-4 flex flex-wrap gap-3">
+                  {group.items.map((sector) => {
+                    const Icon = sectorIconMap[sector.icon];
+                    return (
+                      <li
+                        key={sector.label}
+                        className="inline-flex items-center gap-2 rounded-[8px] border border-navy/15 bg-ivory px-4 py-2.5 text-sm font-medium text-navy transition-all duration-200 hover:-translate-y-0.5 hover:border-gold hover:bg-white hover:shadow-xs"
+                      >
+                        <Icon
+                          className="h-4 w-4 shrink-0 text-gold-dark"
+                          aria-hidden="true"
+                        />
+                        <span>{sector.label}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </div>
         </Container>
       </Section>
 

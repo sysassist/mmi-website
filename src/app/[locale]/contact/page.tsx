@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -78,7 +78,7 @@ async function ContactContent({
         ]}
       />
 
-      <Section surface="white">
+      <Section surface="white" className="pt-10 lg:pt-14">
         <Container>
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="rounded-[8px] border border-navy/10 bg-ivory/70 p-6 sm:p-8 lg:col-span-7">
@@ -114,6 +114,12 @@ async function ContactContent({
                       <p className="mt-1 leading-relaxed text-white/85">
                         {site.contact.address}
                       </p>
+                      <p className="mt-2 font-semibold text-gold">
+                        {tContact("poBoxTitle")}
+                      </p>
+                      <p className="mt-0.5 leading-relaxed text-white/85">
+                        {site.contact.poBox}
+                      </p>
                     </div>
                   </li>
 
@@ -137,6 +143,29 @@ async function ContactContent({
                       </div>
                     </div>
                   </li>
+
+                  {site.contact.email && site.contact.email !== "TBD" ? (
+                    <li className="flex items-start gap-3">
+                      <Mail
+                        className="mt-0.5 h-5 w-5 shrink-0 text-gold"
+                        aria-hidden="true"
+                      />
+                      <div>
+                        <p className="font-semibold text-gold">
+                          {tContact("emailTitle")}
+                        </p>
+                        <div className="mt-1">
+                          <a
+                            href={`mailto:${site.contact.email}`}
+                            dir="ltr"
+                            className="inline-flex min-h-[44px] items-center text-base font-semibold text-white transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                          >
+                            {site.contact.email}
+                          </a>
+                        </div>
+                      </div>
+                    </li>
+                  ) : null}
                 </ul>
               </div>
 

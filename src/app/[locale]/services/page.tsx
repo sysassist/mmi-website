@@ -83,7 +83,7 @@ export default async function ServicesPage({
         ]}
       />
 
-      <Section surface="white">
+      <Section surface="white" className="pt-10 lg:pt-14">
         <Container>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {services.map((service) => {

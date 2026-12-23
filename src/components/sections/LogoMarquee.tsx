@@ -36,10 +36,10 @@ export function LogoMarquee({
         <SectionHeading eyebrow={eyebrow} title={title} align="center" />
       </Container>
 
-      <div className="group relative mt-10 w-full overflow-hidden">
+      <div className="marquee-wrapper relative mt-10 w-full overflow-hidden">
         <div
           style={marqueeStyle}
-          className="animate-marquee flex w-max items-center gap-5 px-2.5 group-hover:[animation-play-state:paused] motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center"
+          className="animate-marquee flex w-max items-center gap-5 px-2.5 motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center"
         >
           {items.map((item) => (
             <LogoCard key={item.id} name={item.name} logo={item.logo} />

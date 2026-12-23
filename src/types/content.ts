@@ -32,6 +32,8 @@ export interface LocalizedSiteConfig {
     whatsappHref: string;
     email: string;
     address: LocalizedText;
+    poBox: LocalizedText;
+    crNumber: string;
     city: LocalizedText;
     country: LocalizedText;
   };
@@ -61,6 +63,8 @@ export interface SiteConfig {
     whatsappHref: string;
     email: string;
     address: string;
+    poBox: string;
+    crNumber: string;
     city: string;
     country: string;
   };
@@ -81,6 +85,18 @@ export interface LocalizedHeroStat {
 export interface HeroStat {
   value: string;
   label: string;
+}
+
+export interface LocalizedWhyChooseItem {
+  icon: "calendar" | "award" | "layers" | "phone-call";
+  title: LocalizedText;
+  description: LocalizedText;
+}
+
+export interface WhyChooseItem {
+  icon: "calendar" | "award" | "layers" | "phone-call";
+  title: string;
+  description: string;
 }
 
 export interface LocalizedHomeContent {
@@ -122,6 +138,11 @@ export interface LocalizedHomeContent {
       eyebrow: LocalizedText;
       title: LocalizedText;
     };
+  };
+  whyChoose: {
+    eyebrow: LocalizedText;
+    title: LocalizedText;
+    items: LocalizedWhyChooseItem[];
   };
   closingCta: {
     eyebrow: LocalizedText;
@@ -172,6 +193,11 @@ export interface HomeContent {
       title: string;
     };
   };
+  whyChoose: {
+    eyebrow: string;
+    title: string;
+    items: WhyChooseItem[];
+  };
   closingCta: {
     eyebrow: string;
     title: string;
@@ -179,6 +205,43 @@ export interface HomeContent {
     callLabel: string;
     whatsappLabel: string;
   };
+}
+
+export type SectorIconName =
+  | "building-2"
+  | "wrench"
+  | "zap"
+  | "droplets"
+  | "fuel"
+  | "wind"
+  | "cog"
+  | "hard-hat"
+  | "utensils-crossed"
+  | "cpu"
+  | "factory"
+  | "briefcase"
+  | "graduation-cap"
+  | "heart-pulse"
+  | "landmark";
+
+export interface LocalizedSectorChip {
+  label: LocalizedText;
+  icon: SectorIconName;
+}
+
+export interface SectorChip {
+  label: string;
+  icon: SectorIconName;
+}
+
+export interface LocalizedSectorGroup {
+  title: LocalizedText;
+  items: LocalizedSectorChip[];
+}
+
+export interface SectorGroup {
+  title: string;
+  items: SectorChip[];
 }
 
 export interface LocalizedAboutContent {
@@ -193,7 +256,7 @@ export interface LocalizedAboutContent {
     title: LocalizedText;
     body: LocalizedText;
   };
-  sectors: LocalizedText[];
+  sectorGroups: LocalizedSectorGroup[];
 }
 
 export interface AboutContent {
@@ -208,7 +271,7 @@ export interface AboutContent {
     title: string;
     body: string;
   };
-  sectors: string[];
+  sectorGroups: SectorGroup[];
 }
 
 export interface LocalizedProductCategory {
@@ -237,12 +300,50 @@ export interface ServiceScopeGroup {
   items: string[];
 }
 
+export interface LocalizedServiceDetailSubItem {
+  label?: LocalizedText;
+  text: LocalizedText;
+}
+
+export interface ServiceDetailSubItem {
+  label?: string;
+  text: string;
+}
+
+export interface LocalizedServiceDetailBlock {
+  title: LocalizedText;
+  paragraphs: LocalizedText[];
+  subGroups?: Array<{
+    title?: LocalizedText;
+    items: LocalizedServiceDetailSubItem[];
+  }>;
+}
+
+export interface ServiceDetailBlock {
+  title: string;
+  paragraphs: string[];
+  subGroups?: Array<{
+    title?: string;
+    items: ServiceDetailSubItem[];
+  }>;
+}
+
 export interface LocalizedServiceItem {
   slug: string;
   title: LocalizedText;
   summary: LocalizedText;
   icon: "truck" | "cpu" | "satellite-dish" | "clipboard-check";
   scopeGroups: LocalizedServiceScopeGroup[];
+  intro?: LocalizedText[];
+  checklist?: {
+    title: LocalizedText;
+    items: LocalizedText[];
+  };
+  detailBlocks?: LocalizedServiceDetailBlock[];
+  statementCards?: Array<{
+    title: LocalizedText;
+    body: LocalizedText;
+  }>;
 }
 
 export interface ServiceItem {
@@ -251,6 +352,16 @@ export interface ServiceItem {
   summary: string;
   icon: "truck" | "cpu" | "satellite-dish" | "clipboard-check";
   scopeGroups: ServiceScopeGroup[];
+  intro?: string[];
+  checklist?: {
+    title: string;
+    items: string[];
+  };
+  detailBlocks?: ServiceDetailBlock[];
+  statementCards?: Array<{
+    title: string;
+    body: string;
+  }>;
 }
 
 export interface BrandLogo {

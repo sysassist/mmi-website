@@ -1,3 +1,4 @@
+import { CountUpValue } from "@/components/sections/CountUpValue";
 import { MotionReveal } from "@/components/sections/MotionReveal";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
@@ -28,7 +29,7 @@ export function IntroStats({ intro }: IntroStatsProps) {
                 className="rounded-[8px] border border-navy/10 bg-white p-6 text-start shadow-xs"
               >
                 <p className="font-serif text-3xl font-semibold text-navy sm:text-4xl">
-                  {stat.value}
+                  <CountUpValue value={stat.value} />
                 </p>
                 <p className="mt-2 text-sm font-medium text-gold-dark">
                   {stat.label}

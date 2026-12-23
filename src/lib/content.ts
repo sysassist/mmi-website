@@ -38,6 +38,8 @@ export async function getSiteConfig(locale: Locale): Promise<SiteConfig> {
       whatsappHref: siteConfig.contact.whatsappHref,
       email: siteConfig.contact.email,
       address: t(siteConfig.contact.address, locale),
+      poBox: t(siteConfig.contact.poBox, locale),
+      crNumber: siteConfig.contact.crNumber,
       city: t(siteConfig.contact.city, locale),
       country: t(siteConfig.contact.country, locale),
     },
@@ -107,6 +109,15 @@ export async function getHomeContent(locale: Locale): Promise<HomeContent> {
         title: t(homeContent.sections.clients.title, locale),
       },
     },
+    whyChoose: {
+      eyebrow: t(homeContent.whyChoose.eyebrow, locale),
+      title: t(homeContent.whyChoose.title, locale),
+      items: homeContent.whyChoose.items.map((item) => ({
+        icon: item.icon,
+        title: t(item.title, locale),
+        description: t(item.description, locale),
+      })),
+    },
     closingCta: {
       eyebrow: t(homeContent.closingCta.eyebrow, locale),
       title: t(homeContent.closingCta.title, locale),
@@ -130,7 +141,13 @@ export async function getAboutContent(locale: Locale): Promise<AboutContent> {
       title: t(aboutContent.vision.title, locale),
       body: t(aboutContent.vision.body, locale),
     },
-    sectors: aboutContent.sectors.map((s) => t(s, locale)),
+    sectorGroups: aboutContent.sectorGroups.map((group) => ({
+      title: t(group.title, locale),
+      items: group.items.map((item) => ({
+        label: t(item.label, locale),
+        icon: item.icon,
+      })),
+    })),
   };
 }
 
@@ -161,25 +178,10 @@ export async function getProductCategoryBySlug(
   };
 }
 
-export async function getServices(locale: Locale): Promise<ServiceItem[]> {
-  return servicesContent.map((service) => ({
-    slug: service.slug,
-    title: t(service.title, locale),
-    summary: t(service.summary, locale),
-    icon: service.icon,
-    scopeGroups: service.scopeGroups.map((group) => ({
-      title: t(group.title, locale),
-      items: group.items.map((item) => t(item, locale)),
-    })),
-  }));
-}
-
-export async function getServiceBySlug(
-  slug: string,
+function resolveServiceItem(
+  service: (typeof servicesContent)[number],
   locale: Locale,
-): Promise<ServiceItem | undefined> {
-  const service = servicesContent.find((item) => item.slug === slug);
-  if (!service) return undefined;
+): ServiceItem {
   return {
     slug: service.slug,
     title: t(service.title, locale),
@@ -189,7 +191,42 @@ export async function getServiceBySlug(
       title: t(group.title, locale),
       items: group.items.map((item) => t(item, locale)),
     })),
+    intro: service.intro?.map((p) => t(p, locale)),
+    checklist: service.checklist
+      ? {
+          title: t(service.checklist.title, locale),
+          items: service.checklist.items.map((item) => t(item, locale)),
+        }
+      : undefined,
+    detailBlocks: service.detailBlocks?.map((block) => ({
+      title: t(block.title, locale),
+      paragraphs: block.paragraphs.map((p) => t(p, locale)),
+      subGroups: block.subGroups?.map((sub) => ({
+        title: sub.title ? t(sub.title, locale) : undefined,
+        items: sub.items.map((item) => ({
+          label: item.label ? t(item.label, locale) : undefined,
+          text: t(item.text, locale),
+        })),
+      })),
+    })),
+    statementCards: service.statementCards?.map((card) => ({
+      title: t(card.title, locale),
+      body: t(card.body, locale),
+    })),
   };
+}
+
+export async function getServices(locale: Locale): Promise<ServiceItem[]> {
+  return servicesContent.map((service) => resolveServiceItem(service, locale));
+}
+
+export async function getServiceBySlug(
+  slug: string,
+  locale: Locale,
+): Promise<ServiceItem | undefined> {
+  const service = servicesContent.find((item) => item.slug === slug);
+  if (!service) return undefined;
+  return resolveServiceItem(service, locale);
 }
 
 export async function getIndustrialBrands(): Promise<BrandLogo[]> {

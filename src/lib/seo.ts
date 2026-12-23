@@ -99,6 +99,9 @@ export function buildLocalBusinessJsonLd(site: SiteConfig, locale: Locale) {
     description: site.tagline,
     url: `${siteUrl}/${locale}`,
     telephone: site.contact.phoneDisplay,
+    ...(site.contact.email && site.contact.email !== "TBD"
+      ? { email: site.contact.email }
+      : {}),
     foundingDate: String(site.establishedYear),
     image: `${siteUrl}/assets/og/mmi-og.png`,
     address: {

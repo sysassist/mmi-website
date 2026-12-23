@@ -1,17 +1,8 @@
 import type { Metadata } from "next";
-import {
-  ArrowRight,
-  CheckCircle2,
-  ClipboardCheck,
-  Cpu,
-  MessageCircle,
-  SatelliteDish,
-  Truck,
-} from "lucide-react";
+import { ArrowRight, CheckCircle2, MessageCircle } from "lucide-react";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { CTA } from "@/components/sections/CTA";
 import { PageBanner } from "@/components/sections/PageBanner";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -19,13 +10,9 @@ import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import {
-  getHomeContent,
-  getServiceBySlug,
-  getServices,
-  getSiteConfig,
-} from "@/lib/content";
+import { getServiceBySlug, getServices, getSiteConfig } from "@/lib/content";
 import { buildLocalizedMetadata } from "@/lib/seo";
+import { cn } from "@/lib/utils";
 import type { Locale } from "@/types/content";
 
 export async function generateMetadata({
@@ -51,13 +38,6 @@ export async function generateMetadata({
   });
 }
 
-const iconMap = {
-  truck: Truck,
-  cpu: Cpu,
-  "satellite-dish": SatelliteDish,
-  "clipboard-check": ClipboardCheck,
-} as const;
-
 export async function generateStaticParams() {
   const services = await getServices("en");
   return routing.locales.flatMap((locale) =>
@@ -82,10 +62,9 @@ export default async function ServiceDetailPage({
   setRequestLocale(locale);
   const typedLocale = locale as Locale;
 
-  const [site, home, service, allServices, tNav, tCommon, tServices] =
+  const [site, service, allServices, tNav, tCommon, tServices] =
     await Promise.all([
       getSiteConfig(typedLocale),
-      getHomeContent(typedLocale),
       getServiceBySlug(slug, typedLocale),
       getServices(typedLocale),
       getTranslations({ locale: typedLocale, namespace: "nav" }),
@@ -97,7 +76,8 @@ export default async function ServiceDetailPage({
     notFound();
   }
 
-  const Icon = iconMap[service.icon];
+  const hasDetailBlocks = Boolean(service.detailBlocks?.length);
+  const isSingleGroup = service.scopeGroups.length === 1;
   const otherServices = allServices.filter((s) => s.slug !== service.slug);
   const whatsappText = encodeURIComponent(
     tServices("whatsappServiceMessage", { service: service.title }),
@@ -117,53 +97,184 @@ export default async function ServiceDetailPage({
         ]}
       />
 
-      <Section surface="white">
+      <Section surface="white" className="pt-10 lg:pt-14">
         <Container>
-          <div className="flex flex-col items-start justify-between gap-6 border-b border-navy/10 pb-8 sm:flex-row sm:items-center">
-            <div className="flex items-center gap-4">
-              <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[8px] bg-navy text-gold">
-                <Icon className="h-6 w-6" aria-hidden="true" />
-              </div>
-              <SectionHeading
-                eyebrow={tServices("scopeEyebrow")}
-                title={service.title}
-              />
+          {service.intro?.length ? (
+            <div className="max-w-4xl space-y-4 text-start text-base leading-relaxed text-ink/85 sm:text-lg">
+              {service.intro.map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
             </div>
+          ) : null}
 
-            <Button asChild variant="primary" size="lg" className="shrink-0">
+          {service.checklist ? (
+            <div className={cn("text-start", service.intro?.length && "mt-10")}>
+              <h2 className="font-serif text-xl font-semibold text-navy rtl:leading-[1.35] sm:text-2xl">
+                {service.checklist.title}
+              </h2>
+              <div aria-hidden="true" className="mt-3 h-0.5 w-10 bg-gold me-auto" />
+
+              <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {service.checklist.items.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 rounded-[8px] border border-navy/10 bg-ivory/70 px-4 py-3 text-sm font-medium text-navy"
+                  >
+                    <CheckCircle2
+                      className="mt-0.5 h-4 w-4 shrink-0 text-gold-dark"
+                      aria-hidden="true"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+
+          {hasDetailBlocks ? (
+            <div
+              className={cn(
+                "space-y-10",
+                (service.intro?.length || service.checklist) && "mt-12",
+              )}
+            >
+              {service.detailBlocks?.map((block) => (
+                <div
+                  key={block.title}
+                  className="rounded-[8px] border border-navy/10 bg-ivory/60 p-6 text-start sm:p-8"
+                >
+                  <h2 className="font-serif text-xl font-semibold text-navy rtl:leading-[1.35] sm:text-2xl">
+                    {block.title}
+                  </h2>
+                  <div aria-hidden="true" className="mt-3 h-0.5 w-10 bg-gold me-auto" />
+
+                  <div className="mt-4 max-w-4xl space-y-3 text-sm leading-relaxed text-ink/85 sm:text-base">
+                    {block.paragraphs.map((paragraph, index) => (
+                      <p key={index}>{paragraph}</p>
+                    ))}
+                  </div>
+
+                  {block.subGroups?.length ? (
+                    <div className="mt-6 space-y-6">
+                      {block.subGroups.map((sub, subIdx) => (
+                        <div key={sub.title ?? subIdx}>
+                          {sub.title ? (
+                            <h3 className="text-sm font-semibold text-navy sm:text-base">
+                              {sub.title}
+                            </h3>
+                          ) : null}
+                          <ul
+                            className={cn(
+                              "divide-y divide-navy/10",
+                              sub.title ? "mt-2" : "mt-1",
+                            )}
+                          >
+                            {sub.items.map((item, itemIdx) => (
+                              <li
+                                key={itemIdx}
+                                className="flex items-start gap-3 py-3 text-sm leading-relaxed text-ink/85 sm:text-base"
+                              >
+                                <CheckCircle2
+                                  className="mt-1 h-4 w-4 shrink-0 text-gold-dark"
+                                  aria-hidden="true"
+                                />
+                                <span>
+                                  {item.label ? (
+                                    <strong className="font-semibold text-navy">
+                                      {item.label}{" "}
+                                    </strong>
+                                  ) : null}
+                                  {item.text}
+                                </span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div
+              className={cn(
+                "grid grid-cols-1 gap-6",
+                !isSingleGroup && "md:grid-cols-2",
+              )}
+            >
+              {service.scopeGroups.map((group) => (
+                <div
+                  key={group.title}
+                  className={cn(
+                    "text-start",
+                    !isSingleGroup &&
+                      "rounded-[8px] border border-navy/10 bg-ivory/70 p-6 sm:p-8",
+                  )}
+                >
+                  <h2 className="font-serif text-xl font-semibold text-navy rtl:leading-[1.35] sm:text-2xl">
+                    {group.title}
+                  </h2>
+                  <div aria-hidden="true" className="mt-3 h-0.5 w-10 bg-gold me-auto" />
+
+                  <ul
+                    className={cn(
+                      "mt-5",
+                      isSingleGroup
+                        ? "grid grid-cols-1 md:grid-cols-2 md:gap-x-10"
+                        : "space-y-3",
+                    )}
+                  >
+                    {group.items.map((item) => (
+                      <li
+                        key={item}
+                        className={cn(
+                          "flex items-start gap-3 text-sm leading-relaxed text-ink/85 sm:text-base",
+                          isSingleGroup && "border-b border-navy/10 py-3.5",
+                        )}
+                      >
+                        <CheckCircle2
+                          className="mt-1 h-4 w-4 shrink-0 text-gold-dark"
+                          aria-hidden="true"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {service.statementCards?.length ? (
+            <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+              {service.statementCards.map((card) => (
+                <div
+                  key={card.title}
+                  className="rounded-[8px] border border-navy/10 bg-white p-6 text-start shadow-xs"
+                >
+                  <h2 className="font-serif text-xl font-semibold text-navy rtl:leading-[1.35]">
+                    {card.title}
+                  </h2>
+                  <div aria-hidden="true" className="mt-3 h-0.5 w-10 bg-gold me-auto" />
+                  <p className="mt-4 text-sm leading-relaxed text-ink/85 sm:text-base">
+                    {card.body}
+                  </p>
+                </div>
+              ))}
+            </div>
+          ) : null}
+
+          <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-[8px] bg-navy px-6 py-5 text-white sm:flex-row sm:items-center sm:px-8">
+            <p className="font-serif text-lg font-semibold text-white">
+              {tServices("interestedInService")}
+            </p>
+            <Button asChild variant="primary">
               <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
                 <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>
-                  {tServices("enquireService", { service: service.title })}
-                </span>
+                <span>{tCommon("enquireOnWhatsapp")}</span>
               </a>
             </Button>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-            {service.scopeGroups.map((group) => (
-              <div
-                key={group.title}
-                className="rounded-[8px] border border-navy/10 bg-ivory/70 p-6 text-start sm:p-8"
-              >
-                <h3 className="font-serif text-xl font-semibold text-navy rtl:leading-[1.35]">
-                  {group.title}
-                </h3>
-                <div aria-hidden="true" className="mt-3 h-0.5 w-10 bg-gold me-auto" />
-
-                <ul className="mt-5 space-y-3">
-                  {group.items.map((item) => (
-                    <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-ink/85 sm:text-base">
-                      <CheckCircle2
-                        className="mt-1 h-4 w-4 shrink-0 text-gold-dark"
-                        aria-hidden="true"
-                      />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
           </div>
         </Container>
       </Section>
@@ -199,8 +310,6 @@ export default async function ServiceDetailPage({
           </div>
         </Container>
       </Section>
-
-      <CTA cta={home.closingCta} site={site} locale={typedLocale} />
     </main>
   );
 }

@@ -9,6 +9,7 @@
     "exploreService": "Explore service",
     "viewCategory": "View category",
     "whatsappEnquiry": "WhatsApp Enquiry",
+    "enquireOnWhatsapp": "Enquire on WhatsApp",
     "whatsappGreeting": "Hello MMI, I would like to enquire about your products and services.",
     "callNow": "Call Now",
     "downloadCatalogue": "Download Catalogue",
@@ -32,6 +33,7 @@
     "addressLabel": "Address",
     "phoneLabel": "Phone / WhatsApp",
     "rights": "All rights reserved.",
+    "crLabel": "CR No.",
     "poweredBy": "Powered by"
   },
   "about": {
@@ -44,6 +46,7 @@
     "title": "Product Categories",
     "subtitle": "Ten core supply categories serving Oman’s construction, industrial, oilfield, and IT sectors.",
     "itemsTitle": "Key Items",
+    "interestedInProduct": "Interested in this product?",
     "enquireCategory": "Enquire about {category} on WhatsApp",
     "whatsappCategoryMessage": "Hello MMI, I would like to enquire about {category}.",
     "otherCategories": "Other Product Categories"
@@ -53,6 +56,7 @@
     "title": "Industrial & Technology Services",
     "subtitle": "Coordinated logistics, enterprise IT, SMATV/IPTV systems, and inventory audit solutions.",
     "scopeEyebrow": "Service Scope",
+    "interestedInService": "Interested in this service?",
     "enquireService": "Enquire about {service} on WhatsApp",
     "whatsappServiceMessage": "Hello MMI, I would like to enquire about {service}.",
     "otherServices": "Other Services"
@@ -84,7 +88,9 @@
     "whatsappNoCompany": "Not specified",
     "infoTitle": "Office & Direct Contact",
     "addressTitle": "Address",
+    "poBoxTitle": "PO Box",
     "phoneTitle": "Phone / WhatsApp",
+    "emailTitle": "Email",
     "mapTitle": "MMI Location — Ruwi, Muscat",
     "loadMap": "Load map",
     "openInGoogleMaps": "Open in Google Maps"

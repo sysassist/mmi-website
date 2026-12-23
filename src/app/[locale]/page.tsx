@@ -8,6 +8,7 @@ import { IntroStats } from "@/components/sections/IntroStats";
 import { LogoMarquee } from "@/components/sections/LogoMarquee";
 import { ProductSlider } from "@/components/sections/ProductSlider";
 import { ServicesGrid } from "@/components/sections/ServicesGrid";
+import { WhyChooseMMI } from "@/components/sections/WhyChooseMMI";
 import { routing } from "@/i18n/routing";
 import {
   getClients,
@@ -88,6 +89,7 @@ export default async function LocaleHomePage({
         services={services}
         locale={typedLocale}
       />
+      <WhyChooseMMI whyChoose={home.whyChoose} />
       <LogoMarquee
         eyebrow={home.sections.brands.eyebrow}
         title={home.sections.brands.title}

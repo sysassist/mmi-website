@@ -76,7 +76,7 @@ export default async function ProductsPage({
         ]}
       />
 
-      <Section surface="white">
+      <Section surface="white" className="pt-10 lg:pt-14">
         <Container>
           {site.catalogue.enabled && site.catalogue.url !== "TBD" ? (
             <div className="mb-8 flex justify-end">

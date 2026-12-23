@@ -92,6 +92,44 @@ export const homeContent: LocalizedHomeContent = {
       },
     },
   },
+  whyChoose: {
+    eyebrow: { en: "Why MMI", ar: "لماذا MMI" },
+    title: { en: "Why Choose MMI", ar: "لماذا تختار MMI" },
+    items: [
+      {
+        icon: "calendar",
+        title: { en: "Since 1993", ar: "منذ عام 1993" },
+        description: {
+          en: "Over three decades of experience in Oman",
+          ar: "أكثر من ثلاثة عقود من الخبرة في عُمان",
+        },
+      },
+      {
+        icon: "award",
+        title: { en: "Riyada Certified", ar: "معتمدة من ريادة" },
+        description: {
+          en: "Riyada certified company",
+          ar: "شركة معتمدة من ريادة",
+        },
+      },
+      {
+        icon: "layers",
+        title: { en: "One Supplier", ar: "مورّد واحد" },
+        description: {
+          en: "Industrial, building and IT needs",
+          ar: "احتياجات الصناعة والبناء وتقنية المعلومات",
+        },
+      },
+      {
+        icon: "phone-call",
+        title: { en: "Direct Support", ar: "دعم مباشر" },
+        description: {
+          en: "Quick enquiry by phone or WhatsApp",
+          ar: "استفسار سريع عبر الهاتف أو واتساب",
+        },
+      },
+    ],
+  },
   closingCta: {
     eyebrow: { en: "Work With MMI", ar: "اعمل مع MMI" },
     title: {
@@ -103,8 +141,8 @@ export const homeContent: LocalizedHomeContent = {
       ar: "تواصل مباشرة مع فريقنا في روي، مسقط للحصول على عروض الأسعار وطلبات الجملة والاستفسارات الفنية.",
     },
     callLabel: {
-      en: "Call +968 7828 2013",
-      ar: "اتصل على 2013 7828 968+",
+      en: "Call Us",
+      ar: "اتصل بنا",
     },
     whatsappLabel: {
       en: "WhatsApp Enquiry",
@@ -131,6 +169,10 @@ export const aboutContent: LocalizedAboutContent = {
       en: "Since our establishment, we have built a strong reputation for delivering a diverse range of quality products and solutions tailored to meet the evolving requirements of our clients. Our extensive product portfolio, industry knowledge and commitment to customer satisfaction enable us to serve businesses across various sectors.",
       ar: "منذ تأسيسنا، بنينا سمعة راسخة في تقديم مجموعة متنوعة من المنتجات والحلول عالية الجودة المصممة لتلبية الاحتياجات المتجددة لعملائنا. وتتيح لنا محفظتنا الواسعة من المنتجات ومعرفتنا بالسوق والتزامنا برضا العملاء خدمة الشركات عبر مختلف القطاعات.",
     },
+    {
+      en: "We also deliver innovative technology solutions and reliable support services for local businesses, combining smart, scalable systems with ongoing maintenance and insight into local business needs.",
+      ar: "كما نقدم حلولاً تقنية مبتكرة وخدمات دعم موثوقة للشركات المحلية، حيث نجمع بين الأنظمة الذكية القابلة للتوسع والصيانة المستمرة والفهم العميق لاحتياجات الأعمال المحلية.",
+    },
   ],
   mission: {
     title: { en: "Our Mission", ar: "رسالتنا" },
@@ -146,14 +188,34 @@ export const aboutContent: LocalizedAboutContent = {
       ar: "أن نكون شريك التوريد الأكثر موثوقية في عُمان لاحتياجات الصناعة والبناء والتقنية.",
     },
   },
-  sectors: [
-    { en: "Building Materials", ar: "مواد البناء" },
-    { en: "Hardware", ar: "الأدوات المعدنية" },
-    { en: "Oilfield", ar: "حقول النفط" },
-    { en: "HVAC", ar: "التكييف والتهوية" },
-    { en: "Kitchen Items", ar: "مستلزمات المطابخ" },
-    { en: "MEP", ar: "الأعمال الكهروميكانيكية" },
-    { en: "IT", ar: "تقنية المعلومات" },
-    { en: "Industrial", ar: "القطاع الصناعي" },
+  sectorGroups: [
+    {
+      title: { en: "Supply Categories", ar: "فئات التوريد" },
+      items: [
+        { label: { en: "Building Materials", ar: "مواد البناء" }, icon: "building-2" },
+        { label: { en: "Hardware", ar: "العدد والأدوات المعدنية" }, icon: "wrench" },
+        { label: { en: "Electrical", ar: "المواد الكهربائية" }, icon: "zap" },
+        { label: { en: "Plumbing", ar: "السباكة" }, icon: "droplets" },
+        { label: { en: "Oilfield", ar: "حقول النفط" }, icon: "fuel" },
+        { label: { en: "HVAC", ar: "التكييف والتهوية" }, icon: "wind" },
+        { label: { en: "MEP", ar: "الأعمال الكهروميكانيكية (MEP)" }, icon: "cog" },
+        { label: { en: "Safety & Tools", ar: "معدات السلامة والأدوات" }, icon: "hard-hat" },
+        { label: { en: "Kitchen Items", ar: "مستلزمات المطابخ" }, icon: "utensils-crossed" },
+        { label: { en: "IT", ar: "تقنية المعلومات" }, icon: "cpu" },
+        { label: { en: "Industrial", ar: "القطاع الصناعي" }, icon: "factory" },
+      ],
+    },
+    {
+      title: {
+        en: "Client Sectors (technology solutions)",
+        ar: "قطاعات العملاء (الحلول التقنية)",
+      },
+      items: [
+        { label: { en: "Corporate", ar: "الشركات" }, icon: "briefcase" },
+        { label: { en: "Education", ar: "التعليم" }, icon: "graduation-cap" },
+        { label: { en: "Healthcare", ar: "الرعاية الصحية" }, icon: "heart-pulse" },
+        { label: { en: "Government", ar: "الجهات الحكومية" }, icon: "landmark" },
+      ],
+    },
   ],
 };

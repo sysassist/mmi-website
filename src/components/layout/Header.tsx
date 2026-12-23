@@ -45,21 +45,21 @@ export function Header({ site }: HeaderProps) {
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }
             }}
-            className="flex items-center gap-3.5 rounded-[8px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+            className="flex min-w-0 shrink-0 items-center gap-2.5 rounded-[8px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 sm:gap-3.5"
           >
             <Image
               src={site.logo.src}
               alt={site.logo.alt}
               width={142}
               height={52}
-              className="h-12 w-auto shrink-0 object-contain sm:h-13"
+              className="h-9 w-auto shrink-0 object-contain sm:h-12"
               priority
             />
-            <div className="hidden sm:block text-start">
-              <p className="font-serif text-base font-semibold leading-tight text-navy">
+            <div className="text-start">
+              <p className="whitespace-nowrap font-serif text-[11px] font-semibold leading-tight text-navy min-[390px]:text-xs sm:text-base">
                 {site.companyName}
               </p>
-              <p className="text-xs font-medium text-gold-dark rtl:text-sm">
+              <p className="whitespace-nowrap text-[11px] font-medium text-gold-dark rtl:text-xs sm:text-xs sm:rtl:text-sm">
                 {site.certification}
               </p>
             </div>
@@ -67,7 +67,7 @@ export function Header({ site }: HeaderProps) {
 
           <nav
             aria-label="Primary Navigation"
-            className="hidden items-center gap-1 lg:flex"
+            className="hidden items-center gap-1 xl:flex"
           >
             {site.navLinks.map((item) => {
               const isActive =
@@ -86,7 +86,7 @@ export function Header({ site }: HeaderProps) {
                     }
                   }}
                   className={cn(
-                    "relative rounded-[8px] px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold",
+                    "relative whitespace-nowrap rounded-[8px] px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold",
                     isActive
                       ? "text-navy font-semibold"
                       : "text-ink/75 hover:bg-ivory hover:text-navy",
@@ -104,9 +104,14 @@ export function Header({ site }: HeaderProps) {
             })}
           </nav>
 
-          <div className="flex items-center gap-3">
-            <LanguageSwitcher className="hidden lg:inline-flex" />
-            <Button asChild variant="primary" size="sm" className="hidden sm:inline-flex">
+          <div className="flex shrink-0 items-center gap-3">
+            <LanguageSwitcher className="hidden whitespace-nowrap xl:inline-flex" />
+            <Button
+              asChild
+              variant="primary"
+              size="sm"
+              className="hidden whitespace-nowrap sm:inline-flex"
+            >
               <Link href={site.ctaButton.href}>{site.ctaButton.label}</Link>
             </Button>
             <MobileNav site={site} />

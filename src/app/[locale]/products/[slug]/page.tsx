@@ -4,7 +4,6 @@ import { ArrowRight, CheckCircle2, MessageCircle } from "lucide-react";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { CTA } from "@/components/sections/CTA";
 import { PageBanner } from "@/components/sections/PageBanner";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -13,7 +12,6 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import {
-  getHomeContent,
   getProductCategories,
   getProductCategoryBySlug,
   getSiteConfig,
@@ -68,10 +66,9 @@ export default async function ProductDetailPage({
   setRequestLocale(locale);
   const typedLocale = locale as Locale;
 
-  const [site, home, category, allCategories, tNav, tCommon, tProducts] =
+  const [site, category, allCategories, tNav, tCommon, tProducts] =
     await Promise.all([
       getSiteConfig(typedLocale),
-      getHomeContent(typedLocale),
       getProductCategoryBySlug(slug, typedLocale),
       getProductCategories(typedLocale),
       getTranslations({ locale: typedLocale, namespace: "nav" }),
@@ -102,7 +99,7 @@ export default async function ProductDetailPage({
         ]}
       />
 
-      <Section surface="white">
+      <Section surface="white" className="pt-10 lg:pt-14">
         <Container>
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
             <div className="rounded-[8px] border border-navy/10 bg-ivory/60 p-4 lg:col-span-5">
@@ -124,10 +121,6 @@ export default async function ProductDetailPage({
               </h2>
               <div aria-hidden="true" className="mt-4 h-0.5 w-12 bg-gold me-auto" />
 
-              <p className="mt-5 text-base leading-relaxed text-ink/85 sm:text-lg">
-                {category.description}
-              </p>
-
               <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {category.items.map((item) => (
                   <li
@@ -142,20 +135,23 @@ export default async function ProductDetailPage({
                   </li>
                 ))}
               </ul>
+            </div>
+          </div>
 
-              <div className="mt-8 flex flex-wrap gap-4">
-                <Button asChild variant="primary" size="lg">
-                  <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-                    <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    <span>
-                      {tProducts("enquireCategory", { category: category.title })}
-                    </span>
-                  </a>
-                </Button>
-                <Button asChild variant="secondary" size="lg">
-                  <Link href="/products">{tCommon("viewAllProducts")}</Link>
-                </Button>
-              </div>
+          <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-[8px] border border-navy/10 bg-ivory px-6 py-5 sm:flex-row sm:items-center">
+            <p className="font-serif text-lg font-semibold text-navy">
+              {tProducts("interestedInProduct")}
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Button asChild variant="primary">
+                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                  <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>{tCommon("enquireOnWhatsapp")}</span>
+                </a>
+              </Button>
+              <Button asChild variant="secondary">
+                <Link href="/products">{tCommon("viewAllProducts")}</Link>
+              </Button>
             </div>
           </div>
         </Container>
@@ -192,8 +188,6 @@ export default async function ProductDetailPage({
           </div>
         </Container>
       </Section>
-
-      <CTA cta={home.closingCta} site={site} locale={typedLocale} />
     </main>
   );
 }

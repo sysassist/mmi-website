@@ -9,6 +9,7 @@
     "exploreService": "استكشف الخدمة",
     "viewCategory": "عرض الفئة",
     "whatsappEnquiry": "استفسار عبر واتساب",
+    "enquireOnWhatsapp": "استفسر عبر واتساب",
     "whatsappGreeting": "مرحباً MMI، أود الاستفسار عن منتجاتكم وخدماتكم.",
     "callNow": "اتصل الآن",
     "downloadCatalogue": "تحميل الكتالوج",
@@ -32,6 +33,7 @@
     "addressLabel": "العنوان",
     "phoneLabel": "الهاتف / واتساب",
     "rights": "جميع الحقوق محفوظة.",
+    "crLabel": "رقم السجل التجاري:",
     "poweredBy": "بدعم من"
   },
   "about": {
@@ -44,6 +46,7 @@
     "title": "فئات المنتجات",
     "subtitle": "عشر فئات توريد رئيسية تخدم قطاعات البناء والصناعة وحقول النفط وتقنية المعلومات في عُمان.",
     "itemsTitle": "الأصناف الرئيسية",
+    "interestedInProduct": "هل أنت مهتم بهذا المنتج؟",
     "enquireCategory": "استفسر عن {category} عبر واتساب",
     "whatsappCategoryMessage": "مرحباً MMI، أود الاستفسار عن {category}.",
     "otherCategories": "فئات منتجات أخرى"
@@ -53,6 +56,7 @@
     "title": "الخدمات الصناعية والتقنية",
     "subtitle": "خدمات اللوجستيات المنسقة، وحلول تقنية المعلومات، وأنظمة SMATV/IPTV، وتدقيق وجرد المخزون.",
     "scopeEyebrow": "نطاق الخدمة",
+    "interestedInService": "هل أنت مهتم بهذه الخدمة؟",
     "enquireService": "استفسر عن {service} عبر واتساب",
     "whatsappServiceMessage": "مرحباً MMI، أود الاستفسار عن {service}.",
     "otherServices": "خدمات أخرى"
@@ -84,7 +88,9 @@
     "whatsappNoCompany": "غير محدد",
     "infoTitle": "المكتب والتواصل المباشر",
     "addressTitle": "العنوان",
+    "poBoxTitle": "صندوق البريد",
     "phoneTitle": "الهاتف / واتساب",
+    "emailTitle": "البريد الإلكتروني",
     "mapTitle": "موقع MMI — روي، مسقط",
     "loadMap": "عرض الخريطة",
     "openInGoogleMaps": "فتح في خرائط جوجل"

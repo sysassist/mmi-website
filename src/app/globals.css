@@ -44,6 +44,21 @@ body {
   letter-spacing: 0;
 }
 
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 500ms ease-out both;
+}
+
 @keyframes marquee-ltr {
   0% {
     transform: translateX(0);
@@ -64,6 +79,11 @@ body {
 
 .animate-marquee {
   animation: marquee-ltr var(--marquee-duration, 36s) linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee,
+.marquee-wrapper:focus-within .animate-marquee {
+  animation-play-state: paused;
 }
 
 [dir="rtl"] .animate-marquee {

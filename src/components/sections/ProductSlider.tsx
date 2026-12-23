@@ -33,6 +33,7 @@ export function ProductSlider({
   const [emblaRef, emblaApi] = useEmblaCarousel({
     align: "start",
     loop: true,
+    slidesToScroll: 1,
     direction: locale === "ar" ? "rtl" : "ltr",
   });
 
@@ -45,10 +46,22 @@ export function ProductSlider({
   }, [emblaApi]);
 
   useEffect(() => {
+    if (!emblaApi) return;
+    const onPointerDown = () => setIsPaused(true);
+    const onPointerUp = () => setIsPaused(false);
+    emblaApi.on("pointerDown", onPointerDown);
+    emblaApi.on("pointerUp", onPointerUp);
+    return () => {
+      emblaApi.off("pointerDown", onPointerDown);
+      emblaApi.off("pointerUp", onPointerUp);
+    };
+  }, [emblaApi]);
+
+  useEffect(() => {
     if (!emblaApi || prefersReducedMotion || isPaused) return;
     const timer = window.setInterval(() => {
       emblaApi.scrollNext();
-    }, 4500);
+    }, 4200);
     return () => window.clearInterval(timer);
   }, [emblaApi, prefersReducedMotion, isPaused]);
 
@@ -83,6 +96,8 @@ export function ProductSlider({
           ref={emblaRef}
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
+          onTouchStart={() => setIsPaused(true)}
+          onTouchEnd={() => setIsPaused(false)}
           onFocusCapture={() => setIsPaused(true)}
           onBlurCapture={() => setIsPaused(false)}
         >
@@ -94,7 +109,7 @@ export function ProductSlider({
               >
                 <Link
                   href={`/products/${category.slug}`}
-                  className="group block overflow-hidden rounded-[8px] border border-navy/10 bg-ivory/60 p-2 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-gold hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                  className="group block overflow-hidden rounded-[8px] border border-navy/10 bg-ivory/60 p-2 shadow-xs transition-transform duration-300 ease-out hover:-translate-y-1 hover:border-gold hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                 >
                   <div className="relative aspect-[400/486] w-full overflow-hidden rounded-[6px] bg-white">
                     <Image

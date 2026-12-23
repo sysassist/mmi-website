@@ -24,11 +24,16 @@ export const siteConfig: LocalizedSiteConfig = {
     phoneHref: "tel:+96878282013",
     whatsappNumber: "96878282013",
     whatsappHref: "https://wa.me/96878282013",
-    email: "TBD",
+    email: "jay.shah@mohdmurad.com",
     address: {
       en: "Shop 761, Honda Road Area, Ruwi, Muscat, Sultanate of Oman",
       ar: "محل 761، منطقة شارع هوندا، روي، مسقط، سلطنة عُمان",
     },
+    poBox: {
+      en: "PO Box 3810, Postal Code 112, Ruwi, Sultanate of Oman",
+      ar: "ص.ب 3810، الرمز البريدي 112، روي، سلطنة عُمان",
+    },
+    crNumber: "1109251",
     city: {
       en: "Muscat",
       ar: "مسقط",
@@ -38,13 +43,14 @@ export const siteConfig: LocalizedSiteConfig = {
       ar: "سلطنة عُمان",
     },
   },
+  // Placeholder PDF, replace before launch.
   catalogue: {
-    enabled: false,
+    enabled: true,
     label: {
       en: "Download Catalogue",
       ar: "تحميل الكتالوج",
     },
-    url: "TBD",
+    url: "/assets/downloads/mmi-catalogue.pdf",
   },
   navLinks: [
     { label: { en: "Home", ar: "الرئيسية" }, href: "/" },
