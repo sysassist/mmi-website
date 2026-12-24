@@ -18,12 +18,13 @@ export function MapEmbed({
 }: MapEmbedProps) {
   return (
     <div className="flex flex-1 flex-col overflow-hidden rounded-[8px] border border-navy/10 bg-ivory shadow-xs">
-      <div className="relative h-[280px] w-full lg:h-auto lg:min-h-[280px] lg:flex-1">
+      <div className="relative min-h-[320px] w-full flex-1">
         <iframe
           title={title}
           src={embedUrl}
           width="100%"
           height="100%"
+          style={{ width: "100%", height: "100%" }}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
           className="absolute inset-0 h-full w-full border-0"

@@ -26,9 +26,9 @@ export async function Footer({ site, locale }: FooterProps) {
 
   return (
     <footer className="bg-navy text-white">
-      <Container className="py-6 lg:py-8">
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+      <Container className="py-6 sm:py-8">
+        <div className="grid grid-cols-1 items-start gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-12">
+          <div className="sm:col-span-2 lg:col-span-5">
             <div className="flex items-center gap-3.5">
               <div className="shrink-0 rounded-[6px] bg-white px-2.5 py-1.5">
                 <Image
@@ -54,16 +54,16 @@ export async function Footer({ site, locale }: FooterProps) {
             </p>
           </div>
 
-          <div className="lg:col-span-3">
+          <div className="sm:col-span-1 lg:col-span-3">
             <h3 className="text-xs font-semibold uppercase tracking-[0.2em] rtl:text-sm rtl:tracking-normal text-gold">
               {tFooter("quickLinks")}
             </h3>
-            <ul className="mt-1.5 grid grid-cols-2 gap-x-6 md:flex md:flex-col md:items-start">
+            <ul className="mt-1.5 grid grid-cols-2 gap-x-6 sm:flex sm:flex-col sm:items-start">
               {site.navLinks.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="inline-flex min-h-[44px] items-center whitespace-nowrap text-sm text-white/80 transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold lg:min-h-[28px]"
+                    className="inline-flex min-h-[44px] items-center whitespace-nowrap text-sm text-white/80 transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:min-h-[28px]"
                   >
                     {item.label}
                   </Link>
@@ -72,7 +72,7 @@ export async function Footer({ site, locale }: FooterProps) {
             </ul>
           </div>
 
-          <div className="lg:col-span-4">
+          <div className="sm:col-span-1 lg:col-span-4">
             <h3 className="text-xs font-semibold uppercase tracking-[0.2em] rtl:text-sm rtl:tracking-normal text-gold">
               {tFooter("contactUs")}
             </h3>
@@ -106,7 +106,7 @@ export async function Footer({ site, locale }: FooterProps) {
                 <a
                   href={site.contact.phoneHref}
                   dir="ltr"
-                  className="inline-flex min-h-[44px] items-center font-medium text-white transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold lg:min-h-[28px]"
+                  className="inline-flex min-h-[44px] items-center font-medium text-white transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:min-h-[28px]"
                 >
                   {site.contact.phoneDisplay}
                 </a>
@@ -120,7 +120,7 @@ export async function Footer({ site, locale }: FooterProps) {
                   <a
                     href={`mailto:${site.contact.email}`}
                     dir="ltr"
-                    className="inline-flex min-h-[44px] items-center font-medium text-white transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold lg:min-h-[28px]"
+                    className="inline-flex min-h-[44px] items-center font-medium text-white transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:min-h-[28px]"
                   >
                     {site.contact.email}
                   </a>
@@ -141,11 +141,10 @@ export async function Footer({ site, locale }: FooterProps) {
               rel="noopener noreferrer"
               className="font-medium text-gold transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
-              SysAssist IT Solution Pvt. Ltd.
-            </a>
+              SysAssist IT Solution Pvt. Ltd            </a>
           </p>
           <p>
-            © 2026 {site.companyName} ({site.shortName}).{" "}
+            © 2026 {tFooter("copyrightCompany")}{" "}
             {tFooter("rights")} · {tFooter("crLabel")}{" "}
             <span dir="ltr">{site.contact.crNumber}</span>
           </p>

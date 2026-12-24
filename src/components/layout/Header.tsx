@@ -36,7 +36,7 @@ export function Header({ site }: HeaderProps) {
       )}
     >
       <Container>
-        <div className="flex h-20 items-center justify-between gap-4">
+        <div className="flex h-16 items-center justify-between gap-4 sm:h-[68px]">
           <Link
             href="/"
             onClick={(e) => {
@@ -52,7 +52,7 @@ export function Header({ site }: HeaderProps) {
               alt={site.logo.alt}
               width={142}
               height={52}
-              className="h-8 w-auto shrink-0 object-contain sm:h-12"
+              className="h-8 w-auto shrink-0 object-contain sm:h-10"
               priority
             />
             <div className="min-w-0 text-start">

@@ -36,14 +36,14 @@ export async function CTA({
             tone="dark"
           />
 
-          <div className="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:gap-4">
-            <Button asChild variant="secondary-light" size="lg" className="w-full sm:w-auto">
+          <div className="grid w-full shrink-0 grid-cols-1 gap-3 min-[480px]:grid-cols-2 sm:gap-4 lg:flex lg:w-auto lg:flex-row">
+            <Button asChild variant="secondary-light" size="lg" className="w-full lg:w-auto">
               <a href={site.contact.phoneHref}>
                 <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{cta.callLabel}</span>
               </a>
             </Button>
-            <Button asChild variant="primary" size="lg" className="w-full sm:w-auto">
+            <Button asChild variant="primary" size="lg" className="w-full lg:w-auto">
               <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
                 <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{cta.whatsappLabel}</span>

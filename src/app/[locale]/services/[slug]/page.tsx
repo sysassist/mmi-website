@@ -101,7 +101,7 @@ export default async function ServiceDetailPage({
       {service.slug === "it-services" ? (
         <nav
           aria-label={service.title}
-          className="sticky top-20 z-30 hidden border-b border-navy/10 bg-white/95 backdrop-blur-sm md:block"
+          className="sticky top-16 z-30 hidden border-b border-navy/10 bg-white/95 backdrop-blur-sm sm:top-[68px] md:block"
         >
           <Container>
             <div className="flex items-center gap-2 overflow-x-auto py-2.5">

@@ -11,8 +11,8 @@ export interface HeroProps {
 export function Hero({ hero }: HeroProps) {
   return (
     <section className="bg-navy text-white">
-      <div className="mx-auto grid max-w-[1440px] grid-cols-1 lg:min-h-[500px] lg:grid-cols-[42%_58%]">
-        <div className="flex flex-col justify-center px-4 py-14 sm:px-8 lg:px-12 lg:py-14 xl:px-16">
+      <div className="mx-auto grid max-w-[1440px] grid-cols-1 lg:min-h-[470px] lg:grid-cols-[42%_58%]">
+        <div className="flex flex-col justify-center px-4 py-10 sm:px-8 sm:py-12 lg:px-12 lg:py-10 xl:px-16">
           <div className="max-w-xl text-start">
             <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em] rtl:text-sm rtl:tracking-normal text-gold">
               {hero.eyebrow}
@@ -54,7 +54,7 @@ export function Hero({ hero }: HeroProps) {
           </div>
         </div>
 
-        <div className="relative min-h-[300px] sm:min-h-[420px] lg:flex lg:min-h-[500px] lg:items-center lg:justify-center lg:bg-white lg:p-4">
+        <div className="relative min-h-[300px] sm:min-h-[420px] lg:flex lg:min-h-[470px] lg:items-center lg:justify-center lg:bg-white lg:p-4">
           <Image
             src={hero.image.src}
             alt={hero.image.alt}

@@ -11,6 +11,7 @@ import type { ReactNode } from "react";
 import { Chatbot } from "@/components/chat/Chatbot";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
 import { routing } from "@/i18n/routing";
 import { getSiteConfig } from "@/lib/content";
 import { buildLocalBusinessJsonLd, getSiteUrl } from "@/lib/seo";
@@ -95,6 +96,7 @@ export default async function LocaleLayout({
             {children}
           </div>
           <Footer site={site} locale={typedLocale} />
+          <WhatsAppFloat site={site} />
           <Chatbot site={site} locale={typedLocale} />
         </NextIntlClientProvider>
         <script
