@@ -33,19 +33,19 @@ export function Hero({ hero }: HeroProps) {
 
             <p
               style={{ animationDelay: "180ms" }}
-              className="animate-fade-up mt-6 text-base leading-relaxed text-white/85 sm:text-lg"
+              className="animate-fade-up mt-6 max-w-[65ch] text-start text-[15px] leading-[1.65] text-white/85 sm:text-pretty sm:text-lg"
             >
               {hero.subtext}
             </p>
 
             <div
               style={{ animationDelay: "270ms" }}
-              className="animate-fade-up mt-8 flex flex-wrap gap-4"
+              className="animate-fade-up mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4"
             >
-              <Button asChild variant="primary" size="lg">
+              <Button asChild variant="primary" size="lg" className="w-full sm:w-auto">
                 <Link href={hero.primaryCta.href}>{hero.primaryCta.label}</Link>
               </Button>
-              <Button asChild variant="secondary-light" size="lg">
+              <Button asChild variant="secondary-light" size="lg" className="w-full sm:w-auto">
                 <Link href={hero.secondaryCta.href}>
                   {hero.secondaryCta.label}
                 </Link>

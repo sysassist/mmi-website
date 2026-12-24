@@ -83,7 +83,7 @@ export function MobileNav({ site }: MobileNavProps) {
         aria-label={tCommon("openMenu")}
         aria-expanded={open}
         aria-controls="mobile-nav-drawer"
-        className="inline-flex h-11 w-11 items-center justify-center rounded-[8px] border border-navy/15 text-navy transition-colors hover:bg-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+        className="inline-flex h-11 w-11 cursor-pointer touch-manipulation items-center justify-center rounded-[8px] border border-navy/15 text-navy transition-colors hover:bg-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
       >
         <Menu className="h-5 w-5" aria-hidden="true" />
       </button>
@@ -91,8 +91,12 @@ export function MobileNav({ site }: MobileNavProps) {
       {open && typeof document !== "undefined"
         ? createPortal(
             <div
-              className="fixed inset-0 z-50 flex h-dvh justify-end bg-navy-deep/60 backdrop-blur-xs"
-              onClick={closeDrawer}
+              className="fixed inset-0 z-[60] flex h-dvh justify-end bg-navy-deep/60 backdrop-blur-xs"
+              onClick={(e) => {
+                if (e.target === e.currentTarget) {
+                  closeDrawer();
+                }
+              }}
             >
               <div
                 ref={drawerRef}
@@ -127,7 +131,7 @@ export function MobileNav({ site }: MobileNavProps) {
                       type="button"
                       onClick={closeDrawer}
                       aria-label={tCommon("closeMenu")}
-                      className="inline-flex h-11 w-11 items-center justify-center rounded-[8px] text-navy transition-colors hover:bg-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                      className="inline-flex h-11 w-11 cursor-pointer touch-manipulation items-center justify-center rounded-[8px] text-navy transition-colors hover:bg-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                     >
                       <X className="h-5 w-5" aria-hidden="true" />
                     </button>

@@ -91,6 +91,7 @@ export default async function LocaleHomePage({
       />
       <WhyChooseMMI whyChoose={home.whyChoose} />
       <LogoMarquee
+        id="trusted-brands"
         eyebrow={home.sections.brands.eyebrow}
         title={home.sections.brands.title}
         items={industrialBrands}

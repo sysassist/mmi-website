@@ -9,8 +9,8 @@ export const siteConfig: LocalizedSiteConfig = {
   },
   establishedYear: 1993,
   certification: {
-    en: "Riyada Certified",
-    ar: "شركة معتمدة من ريادة",
+    en: "Riyada Certified · Oman",
+    ar: "شركة معتمدة من ريادة · عُمان",
   },
   logo: {
     src: "/assets/logo/mmi-mark.png",
@@ -30,8 +30,8 @@ export const siteConfig: LocalizedSiteConfig = {
       ar: "محل 761، منطقة شارع هوندا، روي، مسقط، سلطنة عُمان",
     },
     poBox: {
-      en: "PO Box 3810, Postal Code 112, Ruwi, Sultanate of Oman",
-      ar: "ص.ب 3810، الرمز البريدي 112، روي، سلطنة عُمان",
+      en: "PO Box 3810, Postal Code 112",
+      ar: "ص.ب 3810، الرمز البريدي 112",
     },
     crNumber: "1109251",
     city: {
@@ -41,6 +41,10 @@ export const siteConfig: LocalizedSiteConfig = {
     country: {
       en: "Sultanate of Oman",
       ar: "سلطنة عُمان",
+    },
+    mapCoordinates: {
+      lat: 23.5877787,
+      lng: 58.5507493,
     },
   },
   // Placeholder PDF, replace before launch.
@@ -57,6 +61,7 @@ export const siteConfig: LocalizedSiteConfig = {
     { label: { en: "About Us", ar: "من نحن" }, href: "/about" },
     { label: { en: "Products", ar: "المنتجات" }, href: "/products" },
     { label: { en: "Services", ar: "الخدمات" }, href: "/services" },
+    { label: { en: "Catalogue", ar: "الكتالوج" }, href: "/catalogue" },
     { label: { en: "Contact", ar: "تواصل معنا" }, href: "/contact" },
   ],
   ctaButton: {

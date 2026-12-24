@@ -45,21 +45,21 @@ export function Header({ site }: HeaderProps) {
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }
             }}
-            className="flex min-w-0 shrink-0 items-center gap-2.5 rounded-[8px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 sm:gap-3.5"
+            className="flex min-w-0 flex-1 items-center gap-2 rounded-[8px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 sm:flex-initial sm:gap-3.5"
           >
             <Image
               src={site.logo.src}
               alt={site.logo.alt}
               width={142}
               height={52}
-              className="h-9 w-auto shrink-0 object-contain sm:h-12"
+              className="h-8 w-auto shrink-0 object-contain sm:h-12"
               priority
             />
-            <div className="text-start">
-              <p className="whitespace-nowrap font-serif text-[11px] font-semibold leading-tight text-navy min-[390px]:text-xs sm:text-base">
+            <div className="min-w-0 text-start">
+              <p className="truncate font-serif text-[11px] font-semibold leading-tight text-navy min-[390px]:text-xs sm:whitespace-nowrap sm:text-base">
                 {site.companyName}
               </p>
-              <p className="whitespace-nowrap text-[11px] font-medium text-gold-dark rtl:text-xs sm:text-xs sm:rtl:text-sm">
+              <p className="truncate text-[11px] font-medium text-gold-dark rtl:text-xs sm:whitespace-nowrap sm:text-xs sm:rtl:text-sm">
                 {site.certification}
               </p>
             </div>
@@ -67,7 +67,7 @@ export function Header({ site }: HeaderProps) {
 
           <nav
             aria-label="Primary Navigation"
-            className="hidden items-center gap-1 xl:flex"
+            className="hidden items-center gap-0.5 xl:flex 2xl:gap-1"
           >
             {site.navLinks.map((item) => {
               const isActive =
@@ -86,7 +86,7 @@ export function Header({ site }: HeaderProps) {
                     }
                   }}
                   className={cn(
-                    "relative whitespace-nowrap rounded-[8px] px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold",
+                    "relative whitespace-nowrap rounded-[8px] px-2.5 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold 2xl:px-3.5",
                     isActive
                       ? "text-navy font-semibold"
                       : "text-ink/75 hover:bg-ivory hover:text-navy",
@@ -96,7 +96,7 @@ export function Header({ site }: HeaderProps) {
                   {isActive ? (
                     <span
                       aria-hidden="true"
-                      className="absolute inset-x-3.5 bottom-1 h-0.5 bg-gold"
+                      className="absolute inset-x-2.5 bottom-1 h-0.5 bg-gold 2xl:inset-x-3.5"
                     />
                   ) : null}
                 </Link>
@@ -104,7 +104,7 @@ export function Header({ site }: HeaderProps) {
             })}
           </nav>
 
-          <div className="flex shrink-0 items-center gap-3">
+          <div className="flex shrink-0 items-center gap-2 2xl:gap-3">
             <LanguageSwitcher className="hidden whitespace-nowrap xl:inline-flex" />
             <Button
               asChild

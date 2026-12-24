@@ -14,7 +14,7 @@ export interface CountUpValueProps {
  */
 export function CountUpValue({ value, durationMs = 2200 }: CountUpValueProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: true, amount: 0.3 });
+  const isInView = useInView(ref, { once: true, amount: 0.1 });
   const prefersReducedMotion = useReducedMotion();
 
   const match = value.match(/^(\d+)(.*)$/);
@@ -33,9 +33,12 @@ export function CountUpValue({ value, durationMs = 2200 }: CountUpValueProps) {
     }
 
     let frameId = 0;
-    const startTime = performance.now();
+    let startTime: number | null = null;
 
     const step = (now: number) => {
+      if (startTime === null) {
+        startTime = now;
+      }
       const elapsed = now - startTime;
       const progress = Math.min(elapsed / durationMs, 1);
       const eased = 1 - Math.pow(1 - progress, 3);

@@ -36,6 +36,10 @@ export interface LocalizedSiteConfig {
     crNumber: string;
     city: LocalizedText;
     country: LocalizedText;
+    mapCoordinates: {
+      lat: number;
+      lng: number;
+    };
   };
   catalogue: {
     enabled: boolean;
@@ -67,6 +71,10 @@ export interface SiteConfig {
     crNumber: string;
     city: string;
     country: string;
+    mapCoordinates: {
+      lat: number;
+      lng: number;
+    };
   };
   catalogue: {
     enabled: boolean;
@@ -227,11 +235,13 @@ export type SectorIconName =
 export interface LocalizedSectorChip {
   label: LocalizedText;
   icon: SectorIconName;
+  href?: string;
 }
 
 export interface SectorChip {
   label: string;
   icon: SectorIconName;
+  href?: string;
 }
 
 export interface LocalizedSectorGroup {
@@ -274,20 +284,32 @@ export interface AboutContent {
   sectorGroups: SectorGroup[];
 }
 
+export interface LocalizedProductKeyItem {
+  title: LocalizedText;
+  description: LocalizedText;
+}
+
+export interface ProductKeyItem {
+  title: string;
+  description: string;
+}
+
 export interface LocalizedProductCategory {
   slug: string;
   title: LocalizedText;
   description: LocalizedText;
+  overview: LocalizedText;
   image: string;
-  items: LocalizedText[];
+  keyItems: LocalizedProductKeyItem[];
 }
 
 export interface ProductCategory {
   slug: string;
   title: string;
   description: string;
+  overview: string;
   image: string;
-  items: string[];
+  keyItems: ProductKeyItem[];
 }
 
 export interface LocalizedServiceScopeGroup {
@@ -300,19 +322,38 @@ export interface ServiceScopeGroup {
   items: string[];
 }
 
+export interface LocalizedServiceImage {
+  src: string;
+  alt: LocalizedText;
+  width: number;
+  height: number;
+  placement?: "side" | "top";
+}
+
+export interface ServiceImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  placement?: "side" | "top";
+}
+
 export interface LocalizedServiceDetailSubItem {
   label?: LocalizedText;
   text: LocalizedText;
+  image?: LocalizedServiceImage;
 }
 
 export interface ServiceDetailSubItem {
   label?: string;
   text: string;
+  image?: ServiceImage;
 }
 
 export interface LocalizedServiceDetailBlock {
   title: LocalizedText;
   paragraphs: LocalizedText[];
+  image?: LocalizedServiceImage;
   subGroups?: Array<{
     title?: LocalizedText;
     items: LocalizedServiceDetailSubItem[];
@@ -322,6 +363,7 @@ export interface LocalizedServiceDetailBlock {
 export interface ServiceDetailBlock {
   title: string;
   paragraphs: string[];
+  image?: ServiceImage;
   subGroups?: Array<{
     title?: string;
     items: ServiceDetailSubItem[];

@@ -9,7 +9,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getServices("en"),
   ]);
 
-  const staticPaths = ["", "/about", "/products", "/services", "/contact"];
+  const staticPaths = [
+    "",
+    "/about",
+    "/products",
+    "/services",
+    "/catalogue",
+    "/contact",
+  ];
   const productPaths = categories.map((c) => `/products/${c.slug}`);
   const servicePaths = services.map((s) => `/services/${s.slug}`);
   const allPaths = [...staticPaths, ...productPaths, ...servicePaths];

@@ -44,6 +44,25 @@ body {
   letter-spacing: 0;
 }
 
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+
+p {
+  hyphens: none;
+}
+
+@media (min-width: 640px) {
+  p {
+    text-wrap: pretty;
+  }
+}
+
 @keyframes fade-up {
   from {
     opacity: 0;
@@ -57,6 +76,42 @@ body {
 
 .animate-fade-up {
   animation: fade-up 500ms ease-out both;
+}
+
+@keyframes chat-launcher-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.animate-chat-pulse {
+  animation: chat-launcher-pulse 1.5s ease-out 3 forwards;
+}
+
+@keyframes chat-icon-bounce {
+  0%,
+  68%,
+  100% {
+    transform: translateY(0);
+  }
+  78% {
+    transform: translateY(-4px);
+  }
+  86% {
+    transform: translateY(0);
+  }
+  92% {
+    transform: translateY(-2px);
+  }
+}
+
+.animate-chat-bounce {
+  animation: chat-icon-bounce 2.8s ease-in-out infinite;
 }
 
 @keyframes marquee-ltr {
@@ -95,7 +150,9 @@ body {
     scroll-behavior: auto;
   }
 
-  .animate-marquee {
+  .animate-marquee,
+  .animate-chat-pulse,
+  .animate-chat-bounce {
     animation: none;
   }
 

@@ -82,6 +82,16 @@ export const servicesContent: LocalizedServiceItem[] = [
           en: "Camera and Surveillance Systems",
           ar: "أنظمة الكاميرات والمراقبة",
         },
+        image: {
+          src: "/assets/it-services/cctv.jpg",
+          alt: {
+            en: "CCTV camera and surveillance systems by MMI",
+            ar: "أنظمة كاميرات المراقبة من MMI",
+          },
+          width: 857,
+          height: 799,
+          placement: "side",
+        },
         paragraphs: [
           {
             en: "Our team delivers state-of-the-art camera and surveillance solutions designed to safeguard your assets and ensure peace of mind. We handle the entire process, from system design and seamless installation to precise configuration, integrating the latest security technologies.",
@@ -159,12 +169,32 @@ export const servicesContent: LocalizedServiceItem[] = [
                   en: "Network installation services for diverse needs, including internet connectivity, data transfer, surveillance, and corporate and educational solutions.",
                   ar: "خدمات تركيب الشبكات لمختلف الاحتياجات، بما في ذلك الاتصال بالإنترنت ونقل البيانات والمراقبة وحلول الشركات والمؤسسات التعليمية.",
                 },
+                image: {
+                  src: "/assets/it-services/network-installation.jpg",
+                  alt: {
+                    en: "Enterprise network rack and switch installation",
+                    ar: "تركيب خزائن ومبدلات الشبكات للمؤسسات",
+                  },
+                  width: 423,
+                  height: 279,
+                  placement: "side",
+                },
               },
               {
                 label: { en: "Fibre Optic Installation:", ar: "تركيب الألياف البصرية:" },
                 text: {
                   en: "Our installers deliver fibre optic network solutions using advanced techniques, ensuring your infrastructure is ready for the demands of future technology.",
                   ar: "يقدم فريقنا حلول شبكات الألياف البصرية باستخدام أحدث التقنيات، لضمان جاهزية بنيتكم التحتية لمتطلبات التقنية المستقبلية.",
+                },
+                image: {
+                  src: "/assets/it-services/fiber-optic.jpg",
+                  alt: {
+                    en: "Fibre optic cabling and patch panel connections",
+                    ar: "توصيلات وكابلات الألياف البصرية",
+                  },
+                  width: 423,
+                  height: 279,
+                  placement: "side",
                 },
               },
               {
@@ -173,6 +203,16 @@ export const servicesContent: LocalizedServiceItem[] = [
                   en: "Installation services that ensure seamless communication and data flow for your organisation.",
                   ar: "خدمات تركيب تضمن تواصلاً سلساً وتدفقاً موثوقاً للبيانات داخل مؤسستكم.",
                 },
+                image: {
+                  src: "/assets/it-services/voice-data.jpg",
+                  alt: {
+                    en: "Business voice and data communication support",
+                    ar: "حلول اتصالات الصوت والبيانات للأعمال",
+                  },
+                  width: 423,
+                  height: 279,
+                  placement: "side",
+                },
               },
               {
                 label: { en: "Wi-Fi Installation:", ar: "تركيب شبكات الواي فاي:" },
@@ -180,12 +220,32 @@ export const servicesContent: LocalizedServiceItem[] = [
                   en: "We analyse your needs to provide the best Wi-Fi connectivity solutions for optimal performance.",
                   ar: "نحلل احتياجاتكم لتوفير أفضل حلول الاتصال اللاسلكي (Wi-Fi) لتحقيق أعلى أداء.",
                 },
+                image: {
+                  src: "/assets/it-services/wifi.jpg",
+                  alt: {
+                    en: "Wireless router and enterprise Wi-Fi access point",
+                    ar: "جهاز توجيه لاسلكي وشبكة واي فاي",
+                  },
+                  width: 423,
+                  height: 279,
+                  placement: "side",
+                },
               },
               {
                 label: { en: "Structured Cabling:", ar: "الكابلات المهيكلة:" },
                 text: {
                   en: "Efficient and reliable cabling infrastructure that simplifies complex networks while ensuring reliability and sustainability.",
                   ar: "بنية تحتية فعالة وموثوقة للكابلات تبسّط الشبكات المعقدة مع ضمان الاعتمادية والاستدامة.",
+                },
+                image: {
+                  src: "/assets/it-services/structured-cabling.jpg",
+                  alt: {
+                    en: "Structured cabling and distribution cabinet wiring",
+                    ar: "تمديدات الكابلات المهيكلة ولوحة التوزيع",
+                  },
+                  width: 423,
+                  height: 279,
+                  placement: "side",
                 },
               },
             ],
@@ -196,6 +256,16 @@ export const servicesContent: LocalizedServiceItem[] = [
         title: {
           en: "Video Conferencing and Meeting Rooms",
           ar: "أنظمة الاجتماعات المرئية وغرف الاجتماعات",
+        },
+        image: {
+          src: "/assets/it-services/meeting-room.jpg",
+          alt: {
+            en: "Video conferencing and meeting room installation",
+            ar: "أنظمة الاجتماعات المرئية وغرف الاجتماعات",
+          },
+          width: 910,
+          height: 709,
+          placement: "side",
         },
         paragraphs: [
           {
@@ -250,6 +320,16 @@ export const servicesContent: LocalizedServiceItem[] = [
         title: {
           en: "Satellite Dish, SMATV and IPTV",
           ar: "أطباق الأقمار الصناعية وأنظمة SMATV وIPTV",
+        },
+        image: {
+          src: "/assets/it-services/satellite-dish.jpg",
+          alt: {
+            en: "Satellite dish installation for SMATV and IPTV systems",
+            ar: "تركيب أطباق الأقمار الصناعية لأنظمة SMATV وIPTV",
+          },
+          width: 1524,
+          height: 775,
+          placement: "top",
         },
         paragraphs: [
           {

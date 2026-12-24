@@ -1,15 +1,12 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { ArrowRight, Download } from "lucide-react";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { CTA } from "@/components/sections/CTA";
 import { PageBanner } from "@/components/sections/PageBanner";
-import { Button } from "@/components/ui/button";
+import { ProductCard } from "@/components/sections/ProductCard";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
-import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import {
   getHomeContent,
@@ -78,51 +75,15 @@ export default async function ProductsPage({
 
       <Section surface="white" className="pt-10 lg:pt-14">
         <Container>
-          {site.catalogue.enabled && site.catalogue.url !== "TBD" ? (
-            <div className="mb-8 flex justify-end">
-              <Button asChild variant="secondary">
-                <a
-                  href={site.catalogue.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>{site.catalogue.label}</span>
-                </a>
-              </Button>
-            </div>
-          ) : null}
-
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 min-[1440px]:grid-cols-5">
             {categories.map((category) => (
-              <Link
+              <ProductCard
                 key={category.slug}
-                href={`/products/${category.slug}`}
-                className="group flex flex-col overflow-hidden rounded-[8px] border border-navy/10 bg-ivory/60 p-3 text-start shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-gold hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-              >
-                <div className="relative aspect-[400/486] w-full overflow-hidden rounded-[6px] bg-white">
-                  <Image
-                    src={category.image}
-                    alt={category.title}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
-                    className="object-contain transition-transform duration-300 group-hover:scale-[1.02]"
-                  />
-                </div>
-
-                <div className="flex flex-1 flex-col justify-between p-3 pt-4">
-                  <p className="text-sm leading-relaxed text-ink/80">
-                    {category.description}
-                  </p>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-navy">
-                    <span>{tCommon("viewCategory")}</span>
-                    <ArrowRight
-                      className="h-4 w-4 text-gold-dark transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
-                      aria-hidden="true"
-                    />
-                  </span>
-                </div>
-              </Link>
+                category={category}
+                viewProductsLabel={tCommon("viewProducts")}
+                sizes="(max-width: 768px) 50vw, (max-width: 1440px) 33vw, 20vw"
+                hideDescriptionOnMobile
+              />
             ))}
           </div>
         </Container>

@@ -26,9 +26,9 @@ export async function Footer({ site, locale }: FooterProps) {
 
   return (
     <footer className="bg-navy text-white">
-      <Container className="py-6 md:py-8 lg:py-10">
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-4">
+      <Container className="py-6 lg:py-8">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-5">
             <div className="flex items-center gap-3.5">
               <div className="shrink-0 rounded-[6px] bg-white px-2.5 py-1.5">
                 <Image
@@ -49,21 +49,21 @@ export async function Footer({ site, locale }: FooterProps) {
               </div>
             </div>
 
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-white/75">
-              {site.tagline}
+            <p className="mt-3 max-w-[65ch] text-start text-[15px] leading-[1.65] text-white/80 sm:text-pretty sm:text-sm">
+              {tFooter("description")}
             </p>
           </div>
 
-          <div className="lg:col-span-4 xl:text-center">
+          <div className="lg:col-span-3">
             <h3 className="text-xs font-semibold uppercase tracking-[0.2em] rtl:text-sm rtl:tracking-normal text-gold">
               {tFooter("quickLinks")}
             </h3>
-            <ul className="mt-1 grid grid-cols-2 gap-x-6 md:mt-2 md:flex md:flex-col md:items-start xl:flex-row xl:flex-wrap xl:justify-center xl:gap-x-5 xl:gap-y-1">
+            <ul className="mt-1.5 grid grid-cols-2 gap-x-6 md:flex md:flex-col md:items-start">
               {site.navLinks.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="inline-flex min-h-[44px] items-center whitespace-nowrap text-sm text-white/80 transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                    className="inline-flex min-h-[44px] items-center whitespace-nowrap text-sm text-white/80 transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold lg:min-h-[28px]"
                   >
                     {item.label}
                   </Link>
@@ -76,18 +76,24 @@ export async function Footer({ site, locale }: FooterProps) {
             <h3 className="text-xs font-semibold uppercase tracking-[0.2em] rtl:text-sm rtl:tracking-normal text-gold">
               {tFooter("contactUs")}
             </h3>
-            <ul className="mt-2 space-y-2 text-sm text-white/80">
+            <ul className="mt-2 space-y-2.5 text-sm text-white/80">
               <li className="flex items-start gap-3">
                 <MapPin
                   className="mt-0.5 h-4 w-4 shrink-0 text-gold"
                   aria-hidden="true"
                 />
                 <span>
-                  <span className="block">{addressLine1}</span>
+                  <span className="block text-xs font-semibold text-gold">
+                    {tFooter("shopLabel")}
+                  </span>
+                  <span className="mt-0.5 block">{addressLine1}</span>
                   {addressLine2 ? (
                     <span className="block">{addressLine2}</span>
                   ) : null}
-                  <span className="mt-1 block text-white/70">
+                  <span className="mt-1.5 block text-xs font-semibold text-gold">
+                    {tFooter("postalLabel")}
+                  </span>
+                  <span className="mt-0.5 block text-white/70">
                     {site.contact.poBox}
                   </span>
                 </span>
@@ -100,7 +106,7 @@ export async function Footer({ site, locale }: FooterProps) {
                 <a
                   href={site.contact.phoneHref}
                   dir="ltr"
-                  className="inline-flex min-h-[44px] items-center font-medium text-white transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                  className="inline-flex min-h-[44px] items-center font-medium text-white transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold lg:min-h-[28px]"
                 >
                   {site.contact.phoneDisplay}
                 </a>
@@ -114,7 +120,7 @@ export async function Footer({ site, locale }: FooterProps) {
                   <a
                     href={`mailto:${site.contact.email}`}
                     dir="ltr"
-                    className="inline-flex min-h-[44px] items-center font-medium text-white transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                    className="inline-flex min-h-[44px] items-center font-medium text-white transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold lg:min-h-[28px]"
                   >
                     {site.contact.email}
                   </a>
@@ -125,8 +131,8 @@ export async function Footer({ site, locale }: FooterProps) {
         </div>
       </Container>
 
-      <div className="bg-navy-deep pt-3.5 pb-16 lg:py-4">
-        <Container className="flex flex-col items-center justify-between gap-2 text-center text-xs text-white/65 rtl:text-sm lg:flex-row lg:pe-20 lg:text-start">
+      <div className="bg-navy-deep pt-3 pb-14 lg:py-2.5">
+        <Container className="flex flex-col items-center justify-between gap-2 text-center text-xs text-white/65 rtl:text-sm lg:flex-row lg:pe-12 lg:text-start 2xl:pe-8">
           <p>
             {tFooter("poweredBy")}{" "}
             <a

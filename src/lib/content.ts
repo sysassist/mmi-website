@@ -42,6 +42,7 @@ export async function getSiteConfig(locale: Locale): Promise<SiteConfig> {
       crNumber: siteConfig.contact.crNumber,
       city: t(siteConfig.contact.city, locale),
       country: t(siteConfig.contact.country, locale),
+      mapCoordinates: siteConfig.contact.mapCoordinates,
     },
     catalogue: {
       enabled: siteConfig.catalogue.enabled,
@@ -146,6 +147,7 @@ export async function getAboutContent(locale: Locale): Promise<AboutContent> {
       items: group.items.map((item) => ({
         label: t(item.label, locale),
         icon: item.icon,
+        href: item.href,
       })),
     })),
   };
@@ -158,8 +160,12 @@ export async function getProductCategories(
     slug: cat.slug,
     title: t(cat.title, locale),
     description: t(cat.description, locale),
+    overview: t(cat.overview, locale),
     image: cat.image,
-    items: cat.items.map((item) => t(item, locale)),
+    keyItems: cat.keyItems.map((item) => ({
+      title: t(item.title, locale),
+      description: t(item.description, locale),
+    })),
   }));
 }
 
@@ -173,8 +179,12 @@ export async function getProductCategoryBySlug(
     slug: cat.slug,
     title: t(cat.title, locale),
     description: t(cat.description, locale),
+    overview: t(cat.overview, locale),
     image: cat.image,
-    items: cat.items.map((item) => t(item, locale)),
+    keyItems: cat.keyItems.map((item) => ({
+      title: t(item.title, locale),
+      description: t(item.description, locale),
+    })),
   };
 }
 
@@ -201,11 +211,29 @@ function resolveServiceItem(
     detailBlocks: service.detailBlocks?.map((block) => ({
       title: t(block.title, locale),
       paragraphs: block.paragraphs.map((p) => t(p, locale)),
+      image: block.image
+        ? {
+            src: block.image.src,
+            alt: t(block.image.alt, locale),
+            width: block.image.width,
+            height: block.image.height,
+            placement: block.image.placement,
+          }
+        : undefined,
       subGroups: block.subGroups?.map((sub) => ({
         title: sub.title ? t(sub.title, locale) : undefined,
         items: sub.items.map((item) => ({
           label: item.label ? t(item.label, locale) : undefined,
           text: t(item.text, locale),
+          image: item.image
+            ? {
+                src: item.image.src,
+                alt: t(item.image.alt, locale),
+                width: item.image.width,
+                height: item.image.height,
+                placement: item.image.placement,
+              }
+            : undefined,
         })),
       })),
     })),

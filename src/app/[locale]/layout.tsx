@@ -8,9 +8,9 @@ import {
 } from "next/font/google";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
+import { Chatbot } from "@/components/chat/Chatbot";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
-import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { routing } from "@/i18n/routing";
 import { getSiteConfig } from "@/lib/content";
 import { buildLocalBusinessJsonLd, getSiteUrl } from "@/lib/seo";
@@ -82,7 +82,7 @@ export default async function LocaleLayout({
       data-scroll-behavior="smooth"
       className={`${inter.variable} ${playfair.variable} ${ibmPlexArabic.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-white text-ink">
+      <body className="flex min-h-full flex-col overflow-x-clip bg-white text-ink">
         <NextIntlClientProvider messages={messages}>
           <a
             href="#main-content"
@@ -95,7 +95,7 @@ export default async function LocaleLayout({
             {children}
           </div>
           <Footer site={site} locale={typedLocale} />
-          <WhatsAppButton site={site} locale={typedLocale} />
+          <Chatbot site={site} locale={typedLocale} />
         </NextIntlClientProvider>
         <script
           type="application/ld+json"

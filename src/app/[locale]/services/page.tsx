@@ -103,7 +103,7 @@ export default async function ServicesPage({
                       {service.title}
                     </h2>
 
-                    <p className="mt-3 text-base leading-relaxed text-ink/80">
+                    <p className="mt-3 max-w-[65ch] text-start text-[15px] leading-[1.65] text-ink/80 sm:text-pretty sm:text-base">
                       {service.summary}
                     </p>
                   </div>

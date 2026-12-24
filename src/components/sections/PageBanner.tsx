@@ -87,7 +87,7 @@ export function PageBanner({
               <div aria-hidden="true" className="mt-3 h-0.5 w-14 bg-gold me-auto" />
 
               {subtitle ? (
-                <p className="mt-3 max-w-3xl text-sm leading-relaxed text-white/80 sm:text-base">
+                <p className="mt-3 max-w-[65ch] text-start text-[15px] leading-[1.65] text-white/80 sm:text-pretty sm:text-base">
                   {subtitle}
                 </p>
               ) : null}

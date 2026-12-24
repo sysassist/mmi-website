@@ -17,14 +17,18 @@ export function MapEmbed({
   openExternalLabel,
 }: MapEmbedProps) {
   return (
-    <div className="overflow-hidden rounded-[8px] border border-navy/10 bg-ivory shadow-xs">
-      <iframe
-        title={title}
-        src={embedUrl}
-        loading="lazy"
-        referrerPolicy="no-referrer-when-downgrade"
-        className="h-72 w-full border-0 sm:h-80"
-      />
+    <div className="flex flex-1 flex-col overflow-hidden rounded-[8px] border border-navy/10 bg-ivory shadow-xs">
+      <div className="relative h-[280px] w-full lg:h-auto lg:min-h-[280px] lg:flex-1">
+        <iframe
+          title={title}
+          src={embedUrl}
+          width="100%"
+          height="100%"
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          className="absolute inset-0 h-full w-full border-0"
+        />
+      </div>
       <div className="flex justify-end border-t border-navy/10 bg-white px-4 py-2.5">
         <a
           href={externalUrl}

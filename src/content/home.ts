@@ -46,11 +46,11 @@ export const homeContent: LocalizedHomeContent = {
         label: { en: "Years of experience", ar: "عاماً من الخبرة" },
       },
       {
-        value: "10",
+        value: "10+",
         label: { en: "Product categories", ar: "فئات منتجات" },
       },
       {
-        value: "18",
+        value: "18+",
         label: { en: "Trusted brands", ar: "علامة تجارية موثوقة" },
       },
     ],
@@ -192,17 +192,61 @@ export const aboutContent: LocalizedAboutContent = {
     {
       title: { en: "Supply Categories", ar: "فئات التوريد" },
       items: [
-        { label: { en: "Building Materials", ar: "مواد البناء" }, icon: "building-2" },
-        { label: { en: "Hardware", ar: "العدد والأدوات المعدنية" }, icon: "wrench" },
-        { label: { en: "Electrical", ar: "المواد الكهربائية" }, icon: "zap" },
-        { label: { en: "Plumbing", ar: "السباكة" }, icon: "droplets" },
-        { label: { en: "Oilfield", ar: "حقول النفط" }, icon: "fuel" },
-        { label: { en: "HVAC", ar: "التكييف والتهوية" }, icon: "wind" },
-        { label: { en: "MEP", ar: "الأعمال الكهروميكانيكية (MEP)" }, icon: "cog" },
-        { label: { en: "Safety & Tools", ar: "معدات السلامة والأدوات" }, icon: "hard-hat" },
-        { label: { en: "Kitchen Items", ar: "مستلزمات المطابخ" }, icon: "utensils-crossed" },
-        { label: { en: "IT", ar: "تقنية المعلومات" }, icon: "cpu" },
-        { label: { en: "Industrial", ar: "القطاع الصناعي" }, icon: "factory" },
+        {
+          label: { en: "Building Materials", ar: "مواد البناء" },
+          icon: "building-2",
+          href: "/products/hardware-building-materials",
+        },
+        {
+          label: { en: "Hardware", ar: "العدد والأدوات المعدنية" },
+          icon: "wrench",
+          href: "/products/hardware-building-materials",
+        },
+        {
+          label: { en: "Electrical", ar: "المواد الكهربائية" },
+          icon: "zap",
+          href: "/products/electrical-materials",
+        },
+        {
+          label: { en: "Plumbing", ar: "السباكة" },
+          icon: "droplets",
+          href: "/products/plumbing-pipe-fittings",
+        },
+        {
+          label: { en: "Oilfield", ar: "حقول النفط" },
+          icon: "fuel",
+          href: "/products/oilfield-valves-flanges",
+        },
+        {
+          label: { en: "HVAC", ar: "التكييف والتهوية" },
+          icon: "wind",
+          href: "/products/hvac",
+        },
+        {
+          label: { en: "MEP", ar: "الأعمال الكهروميكانيكية (MEP)" },
+          icon: "cog",
+          href: "/products",
+        },
+        {
+          label: { en: "Safety & Tools", ar: "معدات السلامة والأدوات" },
+          icon: "hard-hat",
+          href: "/products/safety-equipment",
+        },
+        {
+          label: { en: "Kitchen Items", ar: "مستلزمات المطابخ" },
+          icon: "utensils-crossed",
+          href: "/products/kitchen-products",
+        },
+        {
+          label: { en: "IT", ar: "تقنية المعلومات" },
+          icon: "cpu",
+          href: "/products/it-products",
+        },
+        {
+          label: { en: "Industrial", ar: "القطاع الصناعي" },
+          icon: "factory",
+          href: "/products/industrial-equipment",
+        },
       ],
     },
     {

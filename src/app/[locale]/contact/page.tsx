@@ -14,8 +14,6 @@ import { getSiteConfig } from "@/lib/content";
 import { buildLocalizedMetadata } from "@/lib/seo";
 import type { Locale } from "@/types/content";
 
-const MAP_QUERY = "Shop 761, Honda Road Area, Ruwi, Muscat, Sultanate of Oman";
-
 export async function generateMetadata({
   params,
 }: {
@@ -59,12 +57,9 @@ async function ContactContent({
     getTranslations({ locale: typedLocale, namespace: "contact" }),
   ]);
 
-  const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(
-    MAP_QUERY,
-  )}&hl=${typedLocale}&z=16&output=embed`;
-  const mapExternalUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    MAP_QUERY,
-  )}`;
+  const coords = `${site.contact.mapCoordinates.lat},${site.contact.mapCoordinates.lng}`;
+  const mapEmbedUrl = `https://www.google.com/maps?q=${coords}&ll=${coords}&iwloc=near&hl=${typedLocale}&z=16&output=embed`;
+  const mapExternalUrl = `https://www.google.com/maps/search/?api=1&query=${coords}`;
 
   return (
     <main className="flex-1">
@@ -81,20 +76,20 @@ async function ContactContent({
       <Section surface="white" className="pt-10 lg:pt-14">
         <Container>
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <div className="rounded-[8px] border border-navy/10 bg-ivory/70 p-6 sm:p-8 lg:col-span-7">
+            <div className="flex flex-col rounded-[8px] border border-navy/10 bg-ivory/70 p-6 sm:p-8 lg:col-span-7">
               <h2 className="font-serif text-2xl font-semibold text-navy rtl:leading-[1.35]">
                 {tContact("formTitle")}
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-ink/75">
+              <p className="mt-2 max-w-[65ch] text-start text-[15px] leading-[1.65] text-ink/75 sm:text-pretty sm:text-sm">
                 {tContact("formSubtitle")}
               </p>
 
-              <div className="mt-6">
+              <div className="mt-6 flex flex-1 flex-col">
                 <ContactForm whatsappHref={site.contact.whatsappHref} />
               </div>
             </div>
 
-            <div className="space-y-6 lg:col-span-5">
+            <div className="flex flex-col gap-6 lg:col-span-5">
               <div className="rounded-[8px] border border-navy/10 bg-navy p-6 text-start text-white sm:p-8">
                 <h2 className="font-serif text-2xl font-semibold text-white rtl:leading-[1.35]">
                   {tContact("infoTitle")}

@@ -57,7 +57,7 @@ export async function ServicesGrid({
                     <h3 className="mt-5 font-serif text-xl font-semibold text-white">
                       {service.title}
                     </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-white/75">
+                    <p className="mt-3 text-start text-[15px] leading-[1.65] text-white/75 sm:text-pretty sm:text-sm">
                       {service.summary}
                     </p>
                   </div>

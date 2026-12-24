@@ -11,6 +11,7 @@ export interface LogoItem {
 }
 
 export interface LogoMarqueeProps {
+  id?: string;
   eyebrow: string;
   title: string;
   items: LogoItem[];
@@ -20,6 +21,7 @@ export interface LogoMarqueeProps {
 
 /** Smooth infinite logo marquee on white cards with hover-pause and reduced-motion support. */
 export function LogoMarquee({
+  id,
   eyebrow,
   title,
   items,
@@ -31,7 +33,7 @@ export function LogoMarquee({
   } as CSSProperties;
 
   return (
-    <Section surface={surface} className="overflow-hidden">
+    <Section id={id} surface={surface} className="overflow-hidden">
       <Container>
         <SectionHeading eyebrow={eyebrow} title={title} align="center" />
       </Container>

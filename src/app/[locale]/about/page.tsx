@@ -5,7 +5,6 @@ import {
   Building2,
   Cog,
   Cpu,
-  Download,
   Droplets,
   Factory,
   Fuel,
@@ -23,10 +22,10 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { CTA } from "@/components/sections/CTA";
 import { PageBanner } from "@/components/sections/PageBanner";
-import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { getAboutContent, getHomeContent, getSiteConfig } from "@/lib/content";
 import { buildLocalizedMetadata } from "@/lib/seo";
@@ -110,26 +109,11 @@ export default async function AboutPage({
               {about.paragraphs.map((paragraph, index) => (
                 <p
                   key={index}
-                  className="text-base leading-relaxed text-ink/85 sm:text-lg"
+                  className="max-w-[65ch] text-start text-[15px] leading-[1.65] text-ink/85 sm:text-pretty sm:text-lg"
                 >
                   {paragraph}
                 </p>
               ))}
-
-              {site.catalogue.enabled && site.catalogue.url !== "TBD" ? (
-                <div className="pt-4">
-                  <Button asChild variant="secondary">
-                    <a
-                      href={site.catalogue.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      <span>{site.catalogue.label}</span>
-                    </a>
-                  </Button>
-                </div>
-              ) : null}
             </div>
 
             <div className="rounded-[8px] border border-navy/10 bg-ivory p-6 text-start lg:col-span-4">
@@ -158,7 +142,7 @@ export default async function AboutPage({
                 {about.mission.title}
               </h2>
               <div aria-hidden="true" className="mt-4 h-0.5 w-12 bg-gold me-auto" />
-              <p className="mt-5 text-base leading-relaxed text-ink/85">
+              <p className="mt-5 max-w-[65ch] text-start text-[15px] leading-[1.65] text-ink/85 sm:text-pretty sm:text-base">
                 {about.mission.body}
               </p>
             </div>
@@ -168,7 +152,7 @@ export default async function AboutPage({
                 {about.vision.title}
               </h2>
               <div aria-hidden="true" className="mt-4 h-0.5 w-12 bg-gold me-auto" />
-              <p className="mt-5 text-base leading-relaxed text-ink/85">
+              <p className="mt-5 max-w-[65ch] text-start text-[15px] leading-[1.65] text-ink/85 sm:text-pretty sm:text-base">
                 {about.vision.body}
               </p>
             </div>
@@ -189,19 +173,34 @@ export default async function AboutPage({
                 <h3 className="text-sm font-semibold uppercase tracking-[0.12em] rtl:text-base rtl:tracking-normal text-gold-dark">
                   {group.title}
                 </h3>
-                <ul className="mt-4 flex flex-wrap gap-3">
+                <ul className="mt-4 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:gap-3">
                   {group.items.map((sector) => {
                     const Icon = sectorIconMap[sector.icon];
+                    const baseChipClass =
+                      "inline-flex h-full w-full items-center gap-2 rounded-[8px] border border-navy/15 bg-ivory px-3 py-2.5 text-xs font-medium text-navy sm:w-auto sm:px-4 sm:text-sm";
+
                     return (
-                      <li
-                        key={sector.label}
-                        className="inline-flex items-center gap-2 rounded-[8px] border border-navy/15 bg-ivory px-4 py-2.5 text-sm font-medium text-navy transition-all duration-200 hover:-translate-y-0.5 hover:border-gold hover:bg-white hover:shadow-xs"
-                      >
-                        <Icon
-                          className="h-4 w-4 shrink-0 text-gold-dark"
-                          aria-hidden="true"
-                        />
-                        <span>{sector.label}</span>
+                      <li key={sector.label}>
+                        {sector.href ? (
+                          <Link
+                            href={sector.href}
+                            className={`${baseChipClass} transition-all duration-200 hover:-translate-y-0.5 hover:border-gold hover:bg-white hover:shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold`}
+                          >
+                            <Icon
+                              className="h-4 w-4 shrink-0 text-gold-dark"
+                              aria-hidden="true"
+                            />
+                            <span>{sector.label}</span>
+                          </Link>
+                        ) : (
+                          <span className={baseChipClass}>
+                            <Icon
+                              className="h-4 w-4 shrink-0 text-gold-dark"
+                              aria-hidden="true"
+                            />
+                            <span>{sector.label}</span>
+                          </span>
+                        )}
                       </li>
                     );
                   })}

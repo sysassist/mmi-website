@@ -91,7 +91,6 @@ export default async function ProductDetailPage({
       <PageBanner
         eyebrow={tProducts("eyebrow")}
         title={category.title}
-        subtitle={category.description}
         breadcrumbs={[
           { label: tCommon("breadcrumbHome"), href: "/" },
           { label: tNav("products"), href: "/products" },
@@ -101,9 +100,9 @@ export default async function ProductDetailPage({
 
       <Section surface="white" className="pt-10 lg:pt-14">
         <Container>
-          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
-            <div className="rounded-[8px] border border-navy/10 bg-ivory/60 p-4 lg:col-span-5">
-              <div className="relative aspect-[400/486] w-full overflow-hidden rounded-[6px] bg-white">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+            <div className="overflow-hidden rounded-[12px] border border-navy/10 bg-white p-6 shadow-xs lg:col-span-5">
+              <div className="relative aspect-square w-full bg-white">
                 <Image
                   src={category.image}
                   alt={category.title}
@@ -116,42 +115,57 @@ export default async function ProductDetailPage({
             </div>
 
             <div className="text-start lg:col-span-7">
-              <h2 className="font-serif text-2xl font-semibold text-navy rtl:leading-[1.35] sm:text-3xl">
-                {tProducts("itemsTitle")}
+              <h2 className="font-serif text-2xl font-semibold text-navy rtl:leading-[1.35]">
+                {tProducts("overviewTitle")}
               </h2>
-              <div aria-hidden="true" className="mt-4 h-0.5 w-12 bg-gold me-auto" />
+              <div aria-hidden="true" className="mt-3 h-0.5 w-12 bg-gold me-auto" />
 
-              <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {category.items.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-center gap-3 rounded-[8px] border border-navy/10 bg-ivory px-4 py-3 text-sm font-medium text-navy"
-                  >
+              <p className="mt-4 max-w-[65ch] text-start text-[15px] leading-[1.65] text-ink/85 sm:text-pretty sm:text-lg">
+                {category.overview}
+              </p>
+
+              <p className="mt-6 font-serif text-lg font-semibold text-navy">
+                {tProducts("interestedInProduct")}
+              </p>
+
+              <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <Button asChild variant="primary" size="lg" className="w-full sm:w-auto">
+                  <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                    <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>{tCommon("enquireOnWhatsapp")}</span>
+                  </a>
+                </Button>
+                <Button asChild variant="secondary" size="lg" className="w-full sm:w-auto">
+                  <Link href="/products">{tCommon("viewAllProducts")}</Link>
+                </Button>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-12 text-start">
+            <h2 className="font-serif text-2xl font-semibold text-navy rtl:leading-[1.35] sm:text-3xl">
+              {tProducts("itemsTitle")}
+            </h2>
+            <div aria-hidden="true" className="mt-3 h-0.5 w-12 bg-gold me-auto" />
+
+            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {category.keyItems.map((item) => (
+                <div
+                  key={item.title}
+                  className="flex h-full flex-col rounded-[8px] border border-navy/10 bg-ivory/60 p-5 text-start"
+                >
+                  <div className="flex items-center gap-2.5">
                     <CheckCircle2
                       className="h-4 w-4 shrink-0 text-gold-dark"
                       aria-hidden="true"
                     />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-[8px] border border-navy/10 bg-ivory px-6 py-5 sm:flex-row sm:items-center">
-            <p className="font-serif text-lg font-semibold text-navy">
-              {tProducts("interestedInProduct")}
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Button asChild variant="primary">
-                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-                  <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>{tCommon("enquireOnWhatsapp")}</span>
-                </a>
-              </Button>
-              <Button asChild variant="secondary">
-                <Link href="/products">{tCommon("viewAllProducts")}</Link>
-              </Button>
+                    <h3 className="font-semibold text-navy">{item.title}</h3>
+                  </div>
+                  <p className="mt-2 text-start text-[15px] leading-[1.65] text-ink/80 sm:text-pretty sm:text-sm">
+                    {item.description}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </Container>
