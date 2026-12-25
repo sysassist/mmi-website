@@ -1,3 +1,7 @@
-:80 {
+mohdmurad.com {
     reverse_proxy web:3000
+}
+
+www.mohdmurad.com {
+    redir https://mohdmurad.com{uri}
 }
