@@ -26,8 +26,6 @@ interface ChatMessage {
   isError?: boolean;
 }
 
-const BUBBLE_STORAGE_KEY = "mmi_chat_bubble_seen";
-
 const INLINE_TOKEN_REGEX =
   /(\*\*[^*]+\*\*|\[[^\]]+\]\(https?:\/\/[^)\s]+\)|https?:\/\/[^\s)]+)/g;
 
@@ -160,7 +158,6 @@ export function Chatbot({ site, locale }: ChatbotProps) {
   const [loading, setLoading] = useState(false);
   const [loadingIdx, setLoadingIdx] = useState(0);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
-  const [showBubble, setShowBubble] = useState(false);
   const [pulseDone, setPulseDone] = useState(false);
   const [hiddenOnScroll, setHiddenOnScroll] = useState(false);
 
@@ -181,12 +178,6 @@ export function Chatbot({ site, locale }: ChatbotProps) {
   const loadingLabels = [t("loading1"), t("loading2"), t("loading3")];
 
   const handleOpenChat = useCallback(() => {
-    setShowBubble(false);
-    try {
-      window.sessionStorage.setItem(BUBBLE_STORAGE_KEY, "1");
-    } catch {
-      // Ignore sessionStorage errors in restricted environments.
-    }
     setOpen(true);
   }, []);
 
@@ -196,38 +187,6 @@ export function Chatbot({ site, locale }: ChatbotProps) {
       launcherRef.current?.focus();
     });
   }, []);
-
-  useEffect(() => {
-    if (open) return;
-
-    try {
-      if (window.sessionStorage.getItem(BUBBLE_STORAGE_KEY) === "1") {
-        return;
-      }
-    } catch {
-      // Ignore sessionStorage errors in restricted environments.
-    }
-
-    let hideTimer: number | undefined;
-    const showTimer = window.setTimeout(() => {
-      try {
-        window.sessionStorage.setItem(BUBBLE_STORAGE_KEY, "1");
-      } catch {
-        // Ignore sessionStorage errors in restricted environments.
-      }
-      setShowBubble(true);
-      hideTimer = window.setTimeout(() => {
-        setShowBubble(false);
-      }, 8000);
-    }, 3000);
-
-    return () => {
-      window.clearTimeout(showTimer);
-      if (hideTimer !== undefined) {
-        window.clearTimeout(hideTimer);
-      }
-    };
-  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -459,38 +418,13 @@ export function Chatbot({ site, locale }: ChatbotProps) {
               />
             </button>
 
-            {showBubble ? (
-              <div className="absolute end-full top-1/2 me-3 -translate-y-1/2">
-                <div className="animate-fade-up flex max-w-[calc(100vw-5.5rem)] items-center gap-1.5 rounded-2xl border border-navy/15 bg-white py-2 ps-3 pe-2 text-start shadow-[0_16px_40px_rgba(15,23,42,0.16)] sm:max-w-xs">
-                  <button
-                    type="button"
-                    onClick={handleOpenChat}
-                    className="text-start text-xs font-medium leading-snug text-navy hover:text-gold-dark focus-visible:outline-none focus-visible:underline sm:whitespace-nowrap sm:text-sm"
-                  >
-                    {t("bubbleGreeting")}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      setShowBubble(false);
-                    }}
-                    aria-label={t("dismissBubble")}
-                    className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-ink/50 transition-colors hover:bg-navy/5 hover:text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-                  >
-                    <X className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
-                </div>
+            <div className="pointer-events-none absolute end-full top-1/2 me-3 hidden w-max -translate-y-1/2 translate-x-2 opacity-0 transition-all duration-200 peer-hover:translate-x-0 peer-hover:opacity-100 peer-focus-visible:translate-x-0 peer-focus-visible:opacity-100 sm:block rtl:-translate-x-2 rtl:peer-hover:translate-x-0 rtl:peer-focus-visible:translate-x-0">
+              <div className="rounded-full border border-gold/30 bg-navy px-3.5 py-1.5 shadow-lg">
+                <span className="block whitespace-nowrap text-xs font-semibold tracking-wide text-white">
+                  {t("askLabel")}
+                </span>
               </div>
-            ) : (
-              <div className="pointer-events-none absolute end-full top-1/2 me-3 hidden w-max -translate-y-1/2 translate-x-2 opacity-0 transition-all duration-200 peer-hover:translate-x-0 peer-hover:opacity-100 peer-focus-visible:translate-x-0 peer-focus-visible:opacity-100 sm:block rtl:-translate-x-2 rtl:peer-hover:translate-x-0 rtl:peer-focus-visible:translate-x-0">
-                <div className="rounded-full border border-gold/30 bg-navy px-3.5 py-1.5 shadow-lg">
-                  <span className="block whitespace-nowrap text-xs font-semibold tracking-wide text-white">
-                    {t("askLabel")}
-                  </span>
-                </div>
-              </div>
-            )}
+            </div>
           </div>
         </div>
       ) : null}

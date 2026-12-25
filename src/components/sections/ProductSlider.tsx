@@ -106,12 +106,12 @@ export function ProductSlider({
               {categories.map((category) => (
                 <div
                   key={category.slug}
-                  className="min-w-0 shrink-0 grow-0 basis-[83%] ps-4 md:basis-1/2 lg:basis-1/4"
+                  className="min-w-0 shrink-0 grow-0 basis-[83%] ps-4 sm:basis-1/2 lg:basis-1/4"
                 >
                   <ProductCard
                     category={category}
                     viewProductsLabel={tCommon("viewProducts")}
-                    sizes="(max-width: 768px) 83vw, (max-width: 1024px) 50vw, 25vw"
+                    sizes="(max-width: 640px) 83vw, (max-width: 1024px) 50vw, 25vw"
                   />
                 </div>
               ))}
