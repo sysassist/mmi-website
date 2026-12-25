@@ -3,6 +3,7 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 COPY . .
+ENV NEXT_PUBLIC_SITE_URL=https://mohdmurad.com
 RUN npm run build
 
 FROM node:24-alpine
