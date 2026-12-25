@@ -43,8 +43,6 @@ function renderInlineText(text: string) {
           <a
             key={index}
             href={match[2]}
-            target="_blank"
-            rel="noopener noreferrer"
             className="font-semibold text-navy underline decoration-gold underline-offset-2 hover:text-gold-dark"
           >
             {match[1]}
@@ -60,8 +58,6 @@ function renderInlineText(text: string) {
         <Fragment key={index}>
           <a
             href={cleaned}
-            target="_blank"
-            rel="noopener noreferrer"
             dir="ltr"
             className="font-semibold text-navy underline decoration-gold underline-offset-2 hover:text-gold-dark"
           >
@@ -487,11 +483,11 @@ export function Chatbot({ site, locale }: ChatbotProps) {
                 </div>
               </div>
             ) : (
-              <div className="pointer-events-none absolute end-full top-1/2 me-3 hidden -translate-y-1/2 translate-x-2 opacity-0 transition-all duration-200 peer-hover:translate-x-0 peer-hover:opacity-100 peer-focus-visible:translate-x-0 peer-focus-visible:opacity-100 sm:block rtl:-translate-x-2 rtl:peer-hover:translate-x-0 rtl:peer-focus-visible:translate-x-0">
-                <div className="rounded-xl border border-navy/10 bg-white px-3.5 py-2 text-start shadow-[0_16px_40px_rgba(15,23,42,0.16)]">
-                  <p className="whitespace-nowrap text-sm font-semibold text-navy">
+              <div className="pointer-events-none absolute end-full top-1/2 me-3 hidden w-max -translate-y-1/2 translate-x-2 opacity-0 transition-all duration-200 peer-hover:translate-x-0 peer-hover:opacity-100 peer-focus-visible:translate-x-0 peer-focus-visible:opacity-100 sm:block rtl:-translate-x-2 rtl:peer-hover:translate-x-0 rtl:peer-focus-visible:translate-x-0">
+                <div className="rounded-full border border-gold/30 bg-navy px-3.5 py-1.5 shadow-lg">
+                  <span className="block whitespace-nowrap text-xs font-semibold tracking-wide text-white">
                     {t("askLabel")}
-                  </p>
+                  </span>
                 </div>
               </div>
             )}
@@ -615,8 +611,6 @@ export function Chatbot({ site, locale }: ChatbotProps) {
                       {msg.isError ? (
                         <a
                           href={whatsappUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
                           dir="ltr"
                           className="mt-2 inline-flex items-center gap-1.5 font-semibold text-navy underline decoration-gold underline-offset-2 hover:text-gold-dark"
                         >

@@ -133,22 +133,26 @@ export default async function CataloguePage({
       <Section surface="white" className="pt-10 lg:pt-14">
         <Container>
           <div className="grid grid-cols-1 items-stretch gap-8 rounded-[12px] border border-navy/10 bg-ivory/60 p-6 sm:p-8 lg:grid-cols-12">
-            <div className="flex min-h-[240px] flex-col items-center justify-center rounded-[8px] bg-navy p-8 text-center text-white lg:col-span-5">
-              <div className="rounded-[6px] bg-white px-4 py-2">
-                <Image
-                  src={site.logo.src}
-                  alt={site.logo.alt}
-                  width={130}
-                  height={48}
-                  className="h-10 w-auto object-contain"
-                />
+            <div className="flex min-h-[250px] flex-col items-center justify-center rounded-[8px] border border-navy/15 border-t-4 border-t-gold bg-white p-8 text-center shadow-xs lg:col-span-5">
+              <Image
+                src={site.logo.src}
+                alt={site.logo.alt}
+                width={180}
+                height={66}
+                className="h-14 w-auto object-contain sm:h-16"
+              />
+              <div className="mt-2.5 flex items-center justify-center gap-2.5">
+                <span aria-hidden="true" className="h-px w-6 bg-gold/80 sm:w-8" />
+                <p className="font-serif text-xs font-medium tracking-[0.12em] text-navy sm:text-sm">
+                  {site.companyName}
+                </p>
+                <span aria-hidden="true" className="h-px w-6 bg-gold/80 sm:w-8" />
               </div>
-              <div aria-hidden="true" className="my-5 h-0.5 w-14 bg-gold" />
-              <p className="font-serif text-xl font-semibold text-gold">
+              <div className="mt-5 inline-flex items-center rounded-full bg-navy px-4 py-1.5 text-xs font-semibold tracking-wide text-gold rtl:text-sm">
                 {tCatalogue("coverLabel")}
-              </p>
-              <p className="mt-1 text-xs text-white/75 rtl:text-sm">
-                {site.companyName}
+              </div>
+              <p className="mt-2 text-[11px] font-medium text-gold-dark rtl:text-xs">
+                {site.certification}
               </p>
             </div>
 
@@ -172,11 +176,7 @@ export default async function CataloguePage({
                     </a>
                   </Button>
                   <Button asChild variant="secondary" size="lg" className="w-full sm:w-auto">
-                    <a
-                      href={site.catalogue.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
+                    <a href={site.catalogue.url}>
                       <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
                       <span>{tCatalogue("viewPdf")}</span>
                     </a>
@@ -266,7 +266,7 @@ export default async function CataloguePage({
               {tCatalogue("interested")}
             </p>
             <Button asChild variant="primary">
-              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+              <a href={whatsappUrl}>
                 <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{tCommon("enquireOnWhatsapp")}</span>
               </a>

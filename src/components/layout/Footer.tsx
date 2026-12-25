@@ -137,8 +137,6 @@ export async function Footer({ site, locale }: FooterProps) {
             {tFooter("poweredBy")}{" "}
             <a
               href="https://sysassist.co/"
-              target="_blank"
-              rel="noopener noreferrer"
               className="font-medium text-gold transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
               SysAssist IT Solution Pvt. Ltd            </a>

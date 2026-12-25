@@ -130,7 +130,7 @@ export default async function ProductDetailPage({
 
               <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Button asChild variant="primary" size="lg" className="w-full sm:w-auto">
-                  <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                  <a href={whatsappUrl}>
                     <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>{tCommon("enquireOnWhatsapp")}</span>
                   </a>

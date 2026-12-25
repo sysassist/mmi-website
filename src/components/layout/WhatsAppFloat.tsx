@@ -62,8 +62,6 @@ export function WhatsAppFloat({ site }: WhatsAppFloatProps) {
     >
       <a
         href={whatsappUrl}
-        target="_blank"
-        rel="noopener noreferrer"
         aria-label={tCommon("whatsappEnquiry")}
         className="peer relative flex h-12 w-12 items-center justify-center rounded-full text-[#25D366] drop-shadow-[0_6px_14px_rgba(11,31,58,0.22)] transition-transform duration-300 hover:-translate-y-1 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 sm:mx-1 sm:h-14 sm:w-14"
       >
@@ -83,11 +81,11 @@ export function WhatsAppFloat({ site }: WhatsAppFloatProps) {
         </svg>
       </a>
 
-      <div className="pointer-events-none absolute end-full top-1/2 me-3 hidden -translate-y-1/2 translate-x-2 opacity-0 transition-all duration-200 peer-hover:translate-x-0 peer-hover:opacity-100 peer-focus-visible:translate-x-0 peer-focus-visible:opacity-100 sm:block rtl:-translate-x-2 rtl:peer-hover:translate-x-0 rtl:peer-focus-visible:translate-x-0">
-        <div className="rounded-xl border border-navy/10 bg-white px-3.5 py-2 text-start shadow-[0_16px_40px_rgba(15,23,42,0.16)]">
-          <p className="whitespace-nowrap text-sm font-semibold text-navy">
+      <div className="pointer-events-none absolute end-full top-1/2 me-3 hidden w-max -translate-y-1/2 translate-x-2 opacity-0 transition-all duration-200 peer-hover:translate-x-0 peer-hover:opacity-100 peer-focus-visible:translate-x-0 peer-focus-visible:opacity-100 sm:block rtl:-translate-x-2 rtl:peer-hover:translate-x-0 rtl:peer-focus-visible:translate-x-0">
+        <div className="rounded-full border border-[#25D366]/30 bg-navy px-3.5 py-1.5 shadow-lg">
+          <span className="block whitespace-nowrap text-xs font-semibold tracking-wide text-white">
             {tCommon("whatsappEnquiry")}
-          </p>
+          </span>
         </div>
       </div>
     </div>

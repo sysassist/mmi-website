@@ -75,8 +75,8 @@ async function ContactContent({
 
       <Section surface="white" className="pt-10 lg:pt-14">
         <Container>
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <div className="flex flex-col rounded-[8px] border border-navy/10 bg-ivory/70 p-6 sm:p-8 lg:col-span-7">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+            <div className="rounded-[8px] border border-navy/10 bg-ivory/70 p-6 sm:p-8 lg:col-span-7">
               <h2 className="font-serif text-2xl font-semibold text-navy rtl:leading-[1.35]">
                 {tContact("formTitle")}
               </h2>
@@ -84,7 +84,7 @@ async function ContactContent({
                 {tContact("formSubtitle")}
               </p>
 
-              <div className="mt-6 flex flex-1 flex-col">
+              <div className="mt-6">
                 <ContactForm whatsappHref={site.contact.whatsappHref} />
               </div>
             </div>

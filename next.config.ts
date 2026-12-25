@@ -19,6 +19,7 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  output: "standalone",
   devIndicators: false,
   allowedDevOrigins: ["192.168.1.109", "localhost", "127.0.0.1"],
   images: {

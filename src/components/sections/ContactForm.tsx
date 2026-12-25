@@ -162,7 +162,7 @@ export function ContactForm({ whatsappHref }: ContactFormProps) {
     });
 
     const url = `${whatsappHref}?text=${encodeURIComponent(message)}`;
-    window.open(url, "_blank", "noopener,noreferrer");
+    window.open(url, "_self");
   }
 
   const inputBase =
@@ -172,7 +172,7 @@ export function ContactForm({ whatsappHref }: ContactFormProps) {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="flex flex-1 flex-col space-y-5 text-start"
+      className="space-y-5 text-start"
     >
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
@@ -284,7 +284,7 @@ export function ContactForm({ whatsappHref }: ContactFormProps) {
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col">
+      <div>
         <label
           htmlFor="contact-requirement"
           className="block text-sm font-medium text-navy"
@@ -308,7 +308,7 @@ export function ContactForm({ whatsappHref }: ContactFormProps) {
           aria-describedby={
             errors.requirement ? "contact-requirement-error" : undefined
           }
-          className={cn(inputBase, "min-h-[130px] flex-1 resize-y", errors.requirement && "border-red-600")}
+          className={cn(inputBase, "resize-y", errors.requirement && "border-red-600")}
         />
         {errors.requirement ? (
           <p

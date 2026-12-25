@@ -33,8 +33,6 @@ export function MapEmbed({
       <div className="flex justify-end border-t border-navy/10 bg-white px-4 py-2.5">
         <a
           href={externalUrl}
-          target="_blank"
-          rel="noopener noreferrer"
           className="inline-flex min-h-[36px] items-center gap-1.5 text-xs font-semibold text-navy transition-colors hover:text-gold-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
         >
           <span>{openExternalLabel}</span>

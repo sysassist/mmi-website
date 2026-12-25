@@ -3,7 +3,7 @@ import { buildChatSystemPrompt } from "@/lib/chat-prompt";
 import { getSiteUrl } from "@/lib/seo";
 import type { Locale } from "@/types/content";
 
-const DEFAULT_PRIMARY_MODEL = "gemini-3.8-flash";
+const DEFAULT_PRIMARY_MODEL = "-3.8-flash";
 const FALLBACK_MODEL = "gemini-3.5-flash-lite";
 const MAX_MESSAGE_LENGTH = 500;
 const MAX_HISTORY_ITEMS = 6;
@@ -164,6 +164,17 @@ async function callGeminiModel({
   return { ok: true, status: 200, text: reply };
 }
 
+function getCandidateModels(): string[] {
+  const configured = (process.env.GEMINI_MODEL ?? "")
+    .split(",")
+    .map((m) => m.trim())
+    .filter(Boolean);
+
+  return Array.from(
+    new Set([...configured, DEFAULT_PRIMARY_MODEL, FALLBACK_MODEL]),
+  );
+}
+
 export async function POST(request: Request) {
   if (!isAllowedOrigin(request)) {
     return NextResponse.json({ error: "Forbidden origin" }, { status: 403 });
@@ -227,78 +238,46 @@ export async function POST(request: Request) {
     { role: "user" as const, parts: [{ text: rawMessage }] },
   ];
 
-  const primaryModel =
-    process.env.GEMINI_MODEL?.trim() || DEFAULT_PRIMARY_MODEL;
+  const models = getCandidateModels();
   const systemPrompt = await buildChatSystemPrompt(locale);
 
   const deadline = Date.now() + TOTAL_TIMEOUT_MS;
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), TOTAL_TIMEOUT_MS);
 
-  try {
-    let result = await callGeminiModel({
-      model: primaryModel,
-      apiKey,
-      systemPrompt,
-      contents,
-      signal: controller.signal,
-    });
+  for (const model of models) {
+    const remainingMs = deadline - Date.now();
+    if (remainingMs < 1000) {
+      break;
+    }
 
-    if (
-      !result.ok &&
-      RETRYABLE_STATUSES.has(result.status) &&
-      primaryModel !== FALLBACK_MODEL &&
-      Date.now() < deadline - 1000
-    ) {
-      result = await callGeminiModel({
-        model: FALLBACK_MODEL,
+    const controller = new AbortController();
+    const attemptTimeoutMs = Math.min(10_000, remainingMs);
+    const timeoutId = setTimeout(() => controller.abort(), attemptTimeoutMs);
+
+    try {
+      const result = await callGeminiModel({
+        model,
         apiKey,
         systemPrompt,
         contents,
         signal: controller.signal,
       });
-    }
 
-    if (!result.ok || !result.text) {
-      return NextResponse.json(
-        { error: "Failed to generate response" },
-        { status: 502 },
-      );
-    }
-
-    return NextResponse.json({ reply: result.text });
-  } catch (error) {
-    const isAbort = error instanceof Error && error.name === "AbortError";
-    if (isAbort && primaryModel !== FALLBACK_MODEL && Date.now() < deadline) {
-      const fallbackController = new AbortController();
-      const remainingMs = Math.max(1000, deadline - Date.now());
-      const fallbackTimer = setTimeout(
-        () => fallbackController.abort(),
-        remainingMs,
-      );
-      try {
-        const fallbackResult = await callGeminiModel({
-          model: FALLBACK_MODEL,
-          apiKey,
-          systemPrompt,
-          contents,
-          signal: fallbackController.signal,
-        });
-        if (fallbackResult.ok && fallbackResult.text) {
-          return NextResponse.json({ reply: fallbackResult.text });
-        }
-      } catch {
-        // Return generic error below
-      } finally {
-        clearTimeout(fallbackTimer);
+      if (result.ok && result.text) {
+        return NextResponse.json({ reply: result.text });
       }
-    }
 
-    return NextResponse.json(
-      { error: "Chat request timed out or failed" },
-      { status: 504 },
-    );
-  } finally {
-    clearTimeout(timeoutId);
+      if (!RETRYABLE_STATUSES.has(result.status)) {
+        break;
+      }
+    } catch {
+      // Try next fallback model if time remains
+    } finally {
+      clearTimeout(timeoutId);
+    }
   }
+
+  return NextResponse.json(
+    { error: "Failed to generate response" },
+    { status: 502 },
+  );
 }

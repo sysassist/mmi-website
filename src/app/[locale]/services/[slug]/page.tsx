@@ -382,7 +382,7 @@ export default async function ServiceDetailPage({
                   {tServices("interestedInService")}
                 </p>
                 <Button asChild variant="primary">
-                  <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                  <a href={whatsappUrl}>
                     <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>{tCommon("enquireOnWhatsapp")}</span>
                   </a>
@@ -447,7 +447,7 @@ export default async function ServiceDetailPage({
                 {tServices("interestedInService")}
               </p>
               <Button asChild variant="primary">
-                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                <a href={whatsappUrl}>
                   <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{tCommon("enquireOnWhatsapp")}</span>
                 </a>

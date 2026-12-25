@@ -44,7 +44,7 @@ export async function CTA({
               </a>
             </Button>
             <Button asChild variant="primary" size="lg" className="w-full lg:w-auto">
-              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+              <a href={whatsappUrl}>
                 <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{cta.whatsappLabel}</span>
               </a>
