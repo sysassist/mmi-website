@@ -1,5 +1,3 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import { NextResponse } from "next/server";
 import { siteConfig } from "@/content/site";
 import { getSiteUrl } from "@/lib/seo";
@@ -216,38 +214,29 @@ export async function POST(request: Request) {
     cleanRequirement,
   ].join("\n");
 
-  let logoBase64: string | null = null;
-  try {
-    const logoBuffer = await readFile(
-      path.join(process.cwd(), "public", "assets", "logo", "mmi-mark.png"),
-    );
-    logoBase64 = logoBuffer.toString("base64");
-  } catch {
-    logoBase64 = null;
-  }
+  const siteUrl = getSiteUrl();
+  const logoUrl = siteUrl.startsWith("https://")
+    ? `${siteUrl}/assets/logo/mmi-mark.png`
+    : "https://mohdmurad.com/assets/logo/mmi-mark.png";
 
   const wrapEmailLayout = (innerHtml: string, footerNote: string, dir: "ltr" | "rtl" = "ltr") => `
-    <div dir="${dir}" style="background-color: #f4f5f7; padding: 32px 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; color: #0e0e10;">
+    <div dir="${dir}" style="background-color: #f4f5f7; padding: 16px 8px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; color: #0e0e10;">
       <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 10px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 4px 16px rgba(11, 31, 58, 0.08);">
-        <div dir="ltr" style="background-color: #ffffff; padding: 18px 28px; border-bottom: 3px solid #b8975a;">
+        <div dir="ltr" style="background-color: #ffffff; padding: 16px 20px; border-bottom: 3px solid #b8975a;">
           <table style="border-collapse: collapse;">
             <tr>
-              ${
-                logoBase64
-                  ? `<td style="vertical-align: middle; padding-right: 12px;">
-                      <img src="cid:mmi-logo" alt="MMI" style="display: block; height: 34px; width: auto;" />
-                    </td>`
-                  : ""
-              }
+              <td style="vertical-align: middle; padding-right: 10px;">
+                <img src="${logoUrl}" alt="MMI" style="display: block; height: 28px; width: auto;" />
+              </td>
               <td style="vertical-align: middle;">
-                <p style="margin: 0; font-family: Georgia, 'Times New Roman', serif; color: #0b1f3a; font-size: 16px; font-weight: 700; line-height: 1.2;">Mohamed Murad International</p>
-                <p style="margin: 2px 0 0; color: #7a5f2c; font-size: 11px; font-weight: 600; line-height: 1.2;">Riyada Certified · Oman</p>
+                <p style="margin: 0; font-family: Georgia, 'Times New Roman', serif; color: #0b1f3a; font-size: 15px; font-weight: 700; line-height: 1.25;">Mohamed Murad International</p>
+                <p style="margin: 2px 0 0; color: #7a5f2c; font-size: 11px; font-weight: 600; line-height: 1.25;">Riyada Certified · Oman</p>
               </td>
             </tr>
           </table>
         </div>
         ${innerHtml}
-        <div style="background-color: #f8fafc; padding: 14px 28px; border-top: 1px solid #e2e8f0; text-align: center;">
+        <div style="background-color: #f8fafc; padding: 14px 20px; border-top: 1px solid #e2e8f0; text-align: center;">
           <p style="margin: 0; font-size: 12px; color: #64748b;">${escapeHtml(footerNote)}</p>
         </div>
       </div>
@@ -256,53 +245,43 @@ export async function POST(request: Request) {
 
   const htmlBody = wrapEmailLayout(
     `
-      <div style="padding: 24px 28px 28px;">
+      <div style="padding: 20px 20px 24px;">
         <p style="margin: 0 0 14px; font-size: 11px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: #7a5f2c;">New Enquiry</p>
-        <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+        <table style="width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 14px;">
           <tr>
-            <td style="padding: 11px 0; border-bottom: 1px solid #f1f5f9; font-weight: 600; color: #64748b; width: 140px;">Name</td>
-            <td style="padding: 11px 0; border-bottom: 1px solid #f1f5f9; font-weight: 600; color: #0b1f3a;">${escapeHtml(cleanName)}</td>
+            <td style="padding: 11px 12px 11px 0; border-bottom: 1px solid #f1f5f9; font-weight: 600; color: #64748b; width: 108px; vertical-align: top;">Name</td>
+            <td style="padding: 11px 0; border-bottom: 1px solid #f1f5f9; font-weight: 600; color: #0b1f3a; word-break: break-word; overflow-wrap: anywhere;">${escapeHtml(cleanName)}</td>
           </tr>
           <tr>
-            <td style="padding: 11px 0; border-bottom: 1px solid #f1f5f9; font-weight: 600; color: #64748b;">Company</td>
-            <td style="padding: 11px 0; border-bottom: 1px solid #f1f5f9; color: #0e0e10;">${escapeHtml(companyDisplay)}</td>
+            <td style="padding: 11px 12px 11px 0; border-bottom: 1px solid #f1f5f9; font-weight: 600; color: #64748b; vertical-align: top;">Company</td>
+            <td style="padding: 11px 0; border-bottom: 1px solid #f1f5f9; color: #0e0e10; word-break: break-word; overflow-wrap: anywhere;">${escapeHtml(companyDisplay)}</td>
           </tr>
           <tr>
-            <td style="padding: 11px 0; border-bottom: 1px solid #f1f5f9; font-weight: 600; color: #64748b;">Phone / WhatsApp</td>
-            <td style="padding: 11px 0; border-bottom: 1px solid #f1f5f9;" dir="ltr">
+            <td style="padding: 11px 12px 11px 0; border-bottom: 1px solid #f1f5f9; font-weight: 600; color: #64748b; vertical-align: top;">Phone / WhatsApp</td>
+            <td style="padding: 11px 0; border-bottom: 1px solid #f1f5f9; word-break: break-word; overflow-wrap: anywhere;" dir="ltr">
               <a href="tel:${escapeHtml(cleanPhone)}" style="color: #0b1f3a; font-weight: 600; text-decoration: none;">${escapeHtml(cleanPhone)}</a>
             </td>
           </tr>
           <tr>
-            <td style="padding: 11px 0; font-weight: 600; color: #64748b;">Email</td>
-            <td style="padding: 11px 0;" dir="ltr">
+            <td style="padding: 11px 12px 11px 0; font-weight: 600; color: #64748b; vertical-align: top;">Email</td>
+            <td style="padding: 11px 0; word-break: break-word; overflow-wrap: anywhere;" dir="ltr">
               ${
                 cleanEmail
-                  ? `<a href="mailto:${escapeHtml(cleanEmail)}" style="color: #0b1f3a; font-weight: 600; text-decoration: underline;">${escapeHtml(cleanEmail)}</a>`
+                  ? `<a href="mailto:${escapeHtml(cleanEmail)}" style="color: #0b1f3a; font-weight: 600; text-decoration: underline; word-break: break-all; overflow-wrap: anywhere;">${escapeHtml(cleanEmail)}</a>`
                   : `<span style="color: #64748b;">Not provided</span>`
               }
             </td>
           </tr>
         </table>
 
-        <div style="margin-top: 22px; background-color: #f8f6f1; border-left: 4px solid #b8975a; border-radius: 6px; padding: 16px 18px;">
+        <div style="margin-top: 20px; background-color: #f8f6f1; border-left: 4px solid #b8975a; border-radius: 6px; padding: 14px 16px;">
           <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #7a5f2c;">Requirement</p>
-          <p style="margin: 0; white-space: pre-wrap; line-height: 1.65; font-size: 14px; color: #0e0e10;">${escapeHtml(cleanRequirement)}</p>
+          <p style="margin: 0; white-space: pre-wrap; word-break: break-word; line-height: 1.65; font-size: 14px; color: #0e0e10;">${escapeHtml(cleanRequirement)}</p>
         </div>
       </div>
     `,
     "Sent from the Mohamed Murad International website contact form",
   );
-
-  const logoAttachment = logoBase64
-    ? [
-        {
-          filename: "mmi-mark.png",
-          content: logoBase64,
-          content_id: "mmi-logo",
-        },
-      ]
-    : undefined;
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
@@ -322,7 +301,6 @@ export async function POST(request: Request) {
         subject: `New Enquiry from ${cleanName}`,
         text: textBody,
         html: htmlBody,
-        ...(logoAttachment ? { attachments: logoAttachment } : {}),
       }),
     });
 
@@ -347,7 +325,7 @@ export async function POST(request: Request) {
         ? [
             `عزيزي ${cleanName}،`,
             "",
-            "شكراً لتواصلكم مع شركة محمد مراد الدولية (MMI). لقد استلمنا استفساركم بنجاح وسيقوم فريقنا في روي، مسقط بمراجعته والتواصل معكم قريباً.",
+            "شكراً لتواصلكم مع شركة محمد مراد الدولية (MMI). لقد استلمنا استفساركم بنجاح وسيقوم فريقنا بمراجعته والتواصل معكم قريباً.",
             "",
             "تفاصيل طلبكم:",
             cleanRequirement,
@@ -359,7 +337,7 @@ export async function POST(request: Request) {
         : [
             `Dear ${cleanName},`,
             "",
-            "Thank you for contacting Mohamed Murad International (MMI). We have received your enquiry and our team in Ruwi, Muscat will review it and get back to you shortly.",
+            "Thank you for contacting Mohamed Murad International (MMI). We have received your enquiry and our team will review it and get back to you shortly.",
             "",
             "Your Requirement:",
             cleanRequirement,
@@ -375,7 +353,7 @@ export async function POST(request: Request) {
             <div style="padding: 24px 28px 28px; text-align: right;">
               <p style="margin: 0 0 12px; font-size: 15px; font-weight: 600; color: #0b1f3a;">عزيزي ${escapeHtml(cleanName)}،</p>
               <p style="margin: 0 0 18px; font-size: 14px; line-height: 1.7; color: #334155;">
-                شكراً لتواصلكم مع <strong>Mohamed Murad International (MMI)</strong>. لقد استلمنا استفساركم بنجاح، وسيقوم فريقنا في روي، مسقط بمراجعته والرد عليكم قريباً.
+                شكراً لتواصلكم مع <strong>Mohamed Murad International (MMI)</strong>. لقد استلمنا استفساركم بنجاح، وسيقوم فريقنا بمراجعته والرد عليكم قريباً.
               </p>
               <div style="margin: 18px 0; background-color: #f8f6f1; border-right: 4px solid #b8975a; border-radius: 6px; padding: 14px 18px;">
                 <p style="margin: 0 0 6px; font-size: 12px; font-weight: 700; color: #7a5f2c;">ملخص طلبكم</p>
@@ -392,7 +370,7 @@ export async function POST(request: Request) {
             <div style="padding: 24px 28px 28px;">
               <p style="margin: 0 0 12px; font-size: 15px; font-weight: 600; color: #0b1f3a;">Dear ${escapeHtml(cleanName)},</p>
               <p style="margin: 0 0 18px; font-size: 14px; line-height: 1.7; color: #334155;">
-                Thank you for contacting <strong>Mohamed Murad International (MMI)</strong>. We have received your enquiry and our team in Ruwi, Muscat will review it and get back to you shortly.
+                Thank you for contacting <strong>Mohamed Murad International (MMI)</strong>. We have received your enquiry and our team will review it and get back to you shortly.
               </p>
               <div style="margin: 18px 0; background-color: #f8f6f1; border-left: 4px solid #b8975a; border-radius: 6px; padding: 14px 18px;">
                 <p style="margin: 0 0 6px; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #7a5f2c;">Your Requirement</p>
@@ -428,7 +406,6 @@ export async function POST(request: Request) {
             subject: replySubject,
             text: replyText,
             html: replyHtml,
-            ...(logoAttachment ? { attachments: logoAttachment } : {}),
           }),
         });
       } catch {
