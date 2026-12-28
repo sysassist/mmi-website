@@ -192,8 +192,14 @@ export async function POST(request: Request) {
   const fromEmail =
     process.env.RESEND_FROM_EMAIL?.trim() ||
     "MMI Website <onboarding@resend.dev>";
-  const toEmail =
-    process.env.RESEND_TO_EMAIL?.trim() || siteConfig.contact.email;
+  const configuredRecipients = (process.env.RESEND_TO_EMAIL ?? "")
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
+  const toEmails =
+    configuredRecipients.length > 0
+      ? configuredRecipients
+      : [siteConfig.contact.email];
 
   const companyDisplay = cleanCompany || "Not provided";
   const emailDisplay = cleanEmail || "Not provided";
@@ -311,7 +317,7 @@ export async function POST(request: Request) {
       signal: controller.signal,
       body: JSON.stringify({
         from: fromEmail,
-        to: [toEmail],
+        to: toEmails,
         ...(cleanEmail ? { reply_to: cleanEmail } : {}),
         subject: `New Enquiry from ${cleanName}`,
         text: textBody,
@@ -321,6 +327,10 @@ export async function POST(request: Request) {
     });
 
     if (!response.ok) {
+      const errBody = (await response.json().catch(() => ({}))) as {
+        message?: string;
+      };
+      console.error("Resend error:", response.status, errBody.message || "");
       return NextResponse.json(
         { error: "Failed to send enquiry" },
         { status: 502 },
