@@ -1,13 +1,37 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { CheckCircle2, Loader2, Mail, MessageCircle } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
+declare global {
+  interface Window {
+    turnstile?: {
+      render: (
+        container: HTMLElement,
+        options: {
+          sitekey: string;
+          theme?: "light" | "dark" | "auto";
+          language?: string;
+          callback?: (token: string) => void;
+          "expired-callback"?: () => void;
+          "error-callback"?: () => void;
+        },
+      ) => string;
+      reset: (widgetId?: string) => void;
+      remove: (widgetId?: string) => void;
+    };
+  }
+}
+
+const TURNSTILE_SITE_KEY =
+  process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() || "";
+
 export interface ContactFormProps {
   whatsappHref: string;
+  turnstileSiteKey?: string;
 }
 
 interface FormValues {
@@ -41,7 +65,11 @@ function normalizeArabicDigits(value: string): string {
 }
 
 /** Client-validated enquiry form that sends email via Resend and also supports WhatsApp. */
-export function ContactForm({ whatsappHref }: ContactFormProps) {
+export function ContactForm({
+  whatsappHref,
+  turnstileSiteKey,
+}: ContactFormProps) {
+  const siteKey = turnstileSiteKey?.trim() || TURNSTILE_SITE_KEY;
   const t = useTranslations("contact");
   const locale = useLocale();
   const [values, setValues] = useState<FormValues>({
@@ -57,6 +85,73 @@ export function ContactForm({ whatsappHref }: ContactFormProps) {
     "idle",
   );
   const [submitError, setSubmitError] = useState("");
+  const [honeypot, setHoneypot] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [captchaError, setCaptchaError] = useState("");
+
+  const formLoadedAtRef = useRef<number>(0);
+  const turnstileRef = useRef<HTMLDivElement>(null);
+  const turnstileWidgetIdRef = useRef<string | undefined>(undefined);
+
+  useEffect(() => {
+    formLoadedAtRef.current = Date.now();
+  }, []);
+
+  useEffect(() => {
+    if (!siteKey || !turnstileRef.current) return;
+
+    const renderWidget = () => {
+      if (!window.turnstile || !turnstileRef.current) return;
+      if (turnstileWidgetIdRef.current) return;
+
+      turnstileWidgetIdRef.current = window.turnstile.render(
+        turnstileRef.current,
+        {
+          sitekey: siteKey,
+          theme: "light",
+          language: locale === "ar" ? "ar" : "en",
+          callback: (token: string) => {
+            setTurnstileToken(token);
+            setCaptchaError("");
+          },
+          "expired-callback": () => {
+            setTurnstileToken("");
+          },
+          "error-callback": () => {
+            setTurnstileToken("");
+          },
+        },
+      );
+    };
+
+    const existingScript = document.querySelector<HTMLScriptElement>(
+      'script[src^="https://challenges.cloudflare.com/turnstile/v0/api.js"]',
+    );
+
+    if (window.turnstile) {
+      renderWidget();
+    } else if (existingScript) {
+      existingScript.addEventListener("load", renderWidget);
+    } else {
+      const script = document.createElement("script");
+      script.src =
+        "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      script.async = true;
+      script.defer = true;
+      script.addEventListener("load", renderWidget);
+      document.head.appendChild(script);
+    }
+
+    return () => {
+      if (existingScript) {
+        existingScript.removeEventListener("load", renderWidget);
+      }
+      if (turnstileWidgetIdRef.current && window.turnstile) {
+        window.turnstile.remove(turnstileWidgetIdRef.current);
+        turnstileWidgetIdRef.current = undefined;
+      }
+    };
+  }, [locale, siteKey]);
 
   function validate(current: FormValues): FormErrors {
     const nextErrors: FormErrors = {};
@@ -107,6 +202,11 @@ export function ContactForm({ whatsappHref }: ContactFormProps) {
       return;
     }
 
+    if (siteKey && !turnstileToken) {
+      setCaptchaError(t("errors.captchaRequired"));
+      return;
+    }
+
     setSubmitting(true);
     try {
       const response = await fetch("/api/enquiry", {
@@ -119,6 +219,9 @@ export function ContactForm({ whatsappHref }: ContactFormProps) {
           email: values.email.trim(),
           requirement: values.requirement.trim(),
           locale,
+          website: honeypot,
+          loadedAt: formLoadedAtRef.current,
+          turnstileToken,
         }),
       });
 
@@ -127,6 +230,10 @@ export function ContactForm({ whatsappHref }: ContactFormProps) {
         setSubmitError(
           response.status === 429 ? t("rateLimitMessage") : t("errorMessage"),
         );
+        if (turnstileWidgetIdRef.current && window.turnstile) {
+          window.turnstile.reset(turnstileWidgetIdRef.current);
+          setTurnstileToken("");
+        }
         return;
       }
 
@@ -138,6 +245,10 @@ export function ContactForm({ whatsappHref }: ContactFormProps) {
         email: "",
         requirement: "",
       });
+      if (turnstileWidgetIdRef.current && window.turnstile) {
+        window.turnstile.reset(turnstileWidgetIdRef.current);
+        setTurnstileToken("");
+      }
     } catch {
       setSubmitStatus("error");
       setSubmitError(t("errorMessage"));
@@ -320,6 +431,30 @@ export function ContactForm({ whatsappHref }: ContactFormProps) {
           </p>
         ) : null}
       </div>
+
+      <div className="sr-only" aria-hidden="true">
+        <label htmlFor="contact-website">Website</label>
+        <input
+          id="contact-website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={honeypot}
+          onChange={(e) => setHoneypot(e.target.value)}
+        />
+      </div>
+
+      {siteKey ? (
+        <div>
+          <div ref={turnstileRef} />
+          {captchaError ? (
+            <p role="alert" className="mt-1.5 text-xs text-red-700 rtl:text-sm">
+              {captchaError}
+            </p>
+          ) : null}
+        </div>
+      ) : null}
 
       {submitStatus === "success" ? (
         <div

@@ -3,6 +3,9 @@ import { siteConfig } from "@/content/site";
 import { getSiteUrl } from "@/lib/seo";
 
 const RESEND_API_URL = "https://api.resend.com/emails";
+const TURNSTILE_VERIFY_URL =
+  "https://challenges.cloudflare.com/turnstile/v0/siteverify";
+const MIN_SUBMIT_MS = 2000;
 const REQUEST_TIMEOUT_MS = 10_000;
 const PER_MINUTE_LIMIT = 5;
 const PER_DAY_LIMIT = 20;
@@ -140,15 +143,92 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
   }
 
-  const { name, company, phone, email, requirement, locale } = body as {
+  const {
+    name,
+    company,
+    phone,
+    email,
+    requirement,
+    locale,
+    website,
+    loadedAt,
+    turnstileToken,
+  } = body as {
     name?: unknown;
     company?: unknown;
     phone?: unknown;
     email?: unknown;
     requirement?: unknown;
     locale?: unknown;
+    website?: unknown;
+    loadedAt?: unknown;
+    turnstileToken?: unknown;
   };
   const cleanLocale = locale === "ar" ? "ar" : "en";
+
+  // Silent drop for honeypot bots
+  if (typeof website === "string" && website.trim().length > 0) {
+    return NextResponse.json({ ok: true });
+  }
+
+  // Reject instant automated submissions (< 2s)
+  if (
+    typeof loadedAt === "number" &&
+    loadedAt > 0 &&
+    Date.now() - loadedAt < MIN_SUBMIT_MS
+  ) {
+    return NextResponse.json(
+      { error: "Submission too fast" },
+      { status: 400 },
+    );
+  }
+
+  const turnstileSecret = process.env.TURNSTILE_SECRET_KEY?.trim().replace(
+    /^['"]|['"]$/g,
+    "",
+  );
+  if (turnstileSecret) {
+    const token =
+      typeof turnstileToken === "string" ? turnstileToken.trim() : "";
+    if (!token) {
+      return NextResponse.json(
+        { error: "Security verification required" },
+        { status: 400 },
+      );
+    }
+
+    const verifyController = new AbortController();
+    const verifyTimer = setTimeout(() => verifyController.abort(), 5000);
+    try {
+      const formBody = new URLSearchParams({
+        secret: turnstileSecret,
+        response: token,
+        ...(ip !== "unknown" ? { remoteip: ip } : {}),
+      });
+      const verifyRes = await fetch(TURNSTILE_VERIFY_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: formBody.toString(),
+        signal: verifyController.signal,
+      });
+      const verifyData = (await verifyRes.json().catch(() => ({}))) as {
+        success?: boolean;
+      };
+      if (!verifyRes.ok || !verifyData.success) {
+        return NextResponse.json(
+          { error: "Security verification failed" },
+          { status: 400 },
+        );
+      }
+    } catch {
+      return NextResponse.json(
+        { error: "Security verification unavailable" },
+        { status: 503 },
+      );
+    } finally {
+      clearTimeout(verifyTimer);
+    }
+  }
 
   const cleanName = typeof name === "string" ? name.trim().slice(0, 80) : "";
   const cleanCompany =

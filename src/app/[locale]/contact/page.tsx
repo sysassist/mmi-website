@@ -14,6 +14,8 @@ import { getSiteConfig } from "@/lib/content";
 import { buildLocalizedMetadata } from "@/lib/seo";
 import type { Locale } from "@/types/content";
 
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata({
   params,
 }: {
@@ -61,6 +63,9 @@ async function ContactContent({
   const mapEmbedUrl = `https://www.google.com/maps?q=${coords}&ll=${coords}&iwloc=near&hl=${typedLocale}&z=16&output=embed`;
   const mapExternalUrl = `https://www.google.com/maps/search/?api=1&query=${coords}`;
 
+  const turnstileSiteKey =
+    process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() || "";
+
   return (
     <main className="flex-1">
       <PageBanner
@@ -85,7 +90,10 @@ async function ContactContent({
               </p>
 
               <div className="mt-6">
-                <ContactForm whatsappHref={site.contact.whatsappHref} />
+                <ContactForm
+                  whatsappHref={site.contact.whatsappHref}
+                  turnstileSiteKey={turnstileSiteKey}
+                />
               </div>
             </div>
 

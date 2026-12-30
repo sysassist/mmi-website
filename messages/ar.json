@@ -102,7 +102,8 @@
       "phoneInvalid": "يرجى إدخال رقم هاتف صحيح (أرقام فقط، من 8 إلى 15 رقماً).",
       "emailInvalid": "يرجى إدخال بريد إلكتروني صحيح.",
       "requirementRequired": "يرجى كتابة تفاصيل الطلب.",
-      "requirementTooShort": "يرجى كتابة 10 أحرف على الأقل لوصف طلبك."
+      "requirementTooShort": "يرجى كتابة 10 أحرف على الأقل لوصف طلبك.",
+      "captchaRequired": "يرجى إكمال التحقق الأمني قبل الإرسال."
     },
     "whatsappFormMessage": "مرحباً MMI، اسمي {name} (الشركة: {company}، الهاتف: {phone}). الطلب: {requirement}",
     "whatsappNoCompany": "غير محدد",
