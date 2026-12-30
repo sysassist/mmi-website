@@ -5,6 +5,7 @@ import { CheckCircle2, Loader2, Mail, MessageCircle } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { isValidEmail } from "@/lib/validation";
 
 declare global {
   interface Window {
@@ -14,6 +15,7 @@ declare global {
         options: {
           sitekey: string;
           theme?: "light" | "dark" | "auto";
+          size?: "normal" | "compact" | "flexible";
           language?: string;
           callback?: (token: string) => void;
           "expired-callback"?: () => void;
@@ -56,7 +58,6 @@ const DIGITS_PATTERN = /[0-9\u0660-\u0669\u06F0-\u06F9]/g;
 // Allow only digits, leading +, spaces, hyphens, and parentheses in phone input.
 const PHONE_ALLOWED_CHARS = /[^+\d\s()-]/g;
 const PHONE_FORMAT_PATTERN = /^\+?[\d\s()-]+$/;
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function normalizeArabicDigits(value: string): string {
   return value
@@ -104,11 +105,13 @@ export function ContactForm({
       if (!window.turnstile || !turnstileRef.current) return;
       if (turnstileWidgetIdRef.current) return;
 
+      const isSmallScreen = window.innerWidth < 360;
       turnstileWidgetIdRef.current = window.turnstile.render(
         turnstileRef.current,
         {
           sitekey: siteKey,
           theme: "light",
+          size: isSmallScreen ? "compact" : "flexible",
           language: locale === "ar" ? "ar" : "en",
           callback: (token: string) => {
             setTurnstileToken(token);
@@ -183,7 +186,7 @@ export function ContactForm({
     }
 
     const trimmedEmail = current.email.trim();
-    if (trimmedEmail && !EMAIL_PATTERN.test(trimmedEmail)) {
+    if (trimmedEmail && !isValidEmail(trimmedEmail)) {
       nextErrors.email = t("errors.emailInvalid");
     }
 
@@ -379,8 +382,15 @@ export function ContactForm({
             maxLength={120}
             value={values.email}
             onChange={(e) => {
-              setValues((prev) => ({ ...prev, email: e.target.value }));
+              const sanitized = e.target.value.replace(/\s+/g, "");
+              setValues((prev) => ({ ...prev, email: sanitized }));
               if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
+            }}
+            onBlur={() => {
+              const trimmed = values.email.trim();
+              if (trimmed && !isValidEmail(trimmed)) {
+                setErrors((prev) => ({ ...prev, email: t("errors.emailInvalid") }));
+              }
             }}
             placeholder={t("emailPlaceholder")}
             aria-invalid={Boolean(errors.email)}
@@ -446,8 +456,8 @@ export function ContactForm({
       </div>
 
       {siteKey ? (
-        <div>
-          <div ref={turnstileRef} />
+        <div className="w-full min-h-[65px]">
+          <div ref={turnstileRef} className="w-full" />
           {captchaError ? (
             <p role="alert" className="mt-1.5 text-xs text-red-700 rtl:text-sm">
               {captchaError}

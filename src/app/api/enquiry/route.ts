@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { siteConfig } from "@/content/site";
 import { getSiteUrl } from "@/lib/seo";
+import { isValidEmail } from "@/lib/validation";
 
 const RESEND_API_URL = "https://api.resend.com/emails";
 const TURNSTILE_VERIFY_URL =
@@ -12,7 +13,6 @@ const PER_DAY_LIMIT = 20;
 
 const NAME_PATTERN = /^[\p{L}\p{M}\s.'-]+$/u;
 const PHONE_FORMAT_PATTERN = /^\+?[\d\s()-]+$/;
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 interface RateBucket {
   minuteCount: number;
@@ -256,7 +256,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid phone" }, { status: 400 });
   }
 
-  if (cleanEmail && !EMAIL_PATTERN.test(cleanEmail)) {
+  if (cleanEmail && !isValidEmail(cleanEmail)) {
     return NextResponse.json({ error: "Invalid email" }, { status: 400 });
   }
 
